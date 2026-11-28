@@ -21,15 +21,17 @@ process.on("unhandledRejection", (reason) => {
 
 const { db, databasePath, auth } = await bootstrap();
 
-// Brand logos need the logo.dev secret key; they are cached next to the
-// database unless LOGO_DIR says otherwise.
+// Brand logos are available only with both logo.dev keys (ADR 0010); they
+// are cached next to the database unless LOGO_DIR says otherwise.
 const logoDevSecretKey = process.env.LOGO_DEV_SECRET_KEY;
-const brands = logoDevSecretKey
-    ? {
-          provider: createLogoDevProvider({ secretKey: logoDevSecretKey }),
-          logoDir: process.env.LOGO_DIR ?? join(dirname(databasePath), "logos"),
-      }
-    : null;
+const brands =
+    logoDevSecretKey && process.env.LOGO_DEV_PUBLISHABLE_KEY
+        ? {
+              provider: createLogoDevProvider({ secretKey: logoDevSecretKey }),
+              logoDir:
+                  process.env.LOGO_DIR || join(dirname(databasePath), "logos"),
+          }
+        : null;
 
 // First start: create the initial admin from the environment.
 const { count } = await db

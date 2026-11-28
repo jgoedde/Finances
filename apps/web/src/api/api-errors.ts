@@ -44,6 +44,8 @@ export type ApiErrorCode =
 // missing or extra code fails the build.
 const MESSAGES = {
     account_not_empty: m.api_error_account_not_empty,
+    brand_logos_disabled: m.api_error_brand_logos_disabled,
+    brand_logos_unavailable: m.api_error_brand_logos_unavailable,
     category_in_use: m.api_error_category_in_use,
     category_kind_mismatch: m.api_error_category_kind_mismatch,
     category_name_taken: m.api_error_category_name_taken,

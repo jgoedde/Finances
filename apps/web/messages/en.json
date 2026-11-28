@@ -41,6 +41,8 @@
 
     "api_error_category_kind_mismatch": "The category doesn't match the kind of transaction.",
     "api_error_account_not_empty": "Your account already contains data.",
+    "api_error_brand_logos_unavailable": "Brand logos need the logo.dev keys on the server.",
+    "api_error_brand_logos_disabled": "Brand logos are switched off for this instance.",
     "api_error_file_too_large": "The file is too large.",
     "api_error_forbidden": "You aren't allowed to do that.",
     "settings_import_invalid_file": "The file is not a valid backup.",

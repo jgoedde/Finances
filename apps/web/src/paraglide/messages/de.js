@@ -34,6 +34,8 @@
 /** @typedef {{}} Amount_Sparkline_Since_StartInputs */
 /** @typedef {{}} Amount_Sparkline_UpcomingInputs */
 /** @typedef {{}} Api_Error_Account_Not_EmptyInputs */
+/** @typedef {{}} Api_Error_Brand_Logos_DisabledInputs */
+/** @typedef {{}} Api_Error_Brand_Logos_UnavailableInputs */
 /** @typedef {{}} Api_Error_Category_In_UseInputs */
 /** @typedef {{}} Api_Error_Category_Kind_MismatchInputs */
 /** @typedef {{}} Api_Error_Category_Name_TakenInputs */
@@ -478,6 +480,14 @@ export const amount_sparkline_upcoming = /** @type {(inputs: Amount_Sparkline_Up
 
 export const api_error_account_not_empty = /** @type {(inputs: Api_Error_Account_Not_EmptyInputs) => LocalizedString} */ () => {
 	return /** @type {LocalizedString} */ (`Dein Konto enthält bereits Daten.`)
+};
+
+export const api_error_brand_logos_disabled = /** @type {(inputs: Api_Error_Brand_Logos_DisabledInputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Markenlogos sind für diese Instanz ausgeschaltet.`)
+};
+
+export const api_error_brand_logos_unavailable = /** @type {(inputs: Api_Error_Brand_Logos_UnavailableInputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Für Markenlogos fehlen die logo.dev-Schlüssel auf dem Server.`)
 };
 
 export const api_error_category_in_use = /** @type {(inputs: Api_Error_Category_In_UseInputs) => LocalizedString} */ () => {

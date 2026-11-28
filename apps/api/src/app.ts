@@ -8,6 +8,7 @@ import {
 } from "./features/categories/routes.ts";
 import type { BrandProvider } from "./features/brands/brand-provider.ts";
 import { createBrandCache } from "./features/brands/brand-cache.ts";
+import { adminBrandLogoRoutes, brandRoutes } from "./features/brands/routes.ts";
 import { defaultCategoryRoutes } from "./features/default-categories/routes.ts";
 import { dataTransferRoutes } from "./features/data-transfer/routes.ts";
 import { fixedCostRoutes } from "./features/fixed-costs/routes.ts";
@@ -56,7 +57,8 @@ export function createApp(
     const adminRoutes = new Hono<AppEnv>()
         .use(requireAdmin)
         .route("/", adminLinkRoutes)
-        .route("/default-categories", defaultCategoryRoutes);
+        .route("/default-categories", defaultCategoryRoutes)
+        .route("/brand-logos", adminBrandLogoRoutes);
     // Mounted at the root after the public routes, so `requireUser` guards
     // everything below them (an unknown path without a session answers 401
     // rather than 404).
@@ -68,6 +70,7 @@ export function createApp(
         .route("/fixed-costs", fixedCostRoutes)
         .route("/insights", insightRoutes)
         .route("/data", dataTransferRoutes)
+        .route("/brands", brandRoutes)
         .route("/admin", adminRoutes);
 
     return app.route("/links", linkRoutes).route("/", userRoutes);

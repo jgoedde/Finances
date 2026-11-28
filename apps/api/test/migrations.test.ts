@@ -15,9 +15,21 @@ import type { DB } from "#/db/database.ts";
 import { createTestApp, json, transactionBody } from "./test-app.ts";
 
 /**
+ * Back to the schema before `0010-brand-logo-settings`.
+ */
+async function undoBrandLogoSettings(db: DB) {
+    await sql`drop table user_settings`.execute(db);
+    await sql`drop table instance_settings`.execute(db);
+    await sql`delete from kysely_migration where name = '0010-brand-logo-settings'`.execute(
+        db,
+    );
+}
+
+/**
  * Back to the schema before `0009-default-categories`.
  */
 async function undoDefaultCategories(db: DB) {
+    await undoBrandLogoSettings(db);
     await sql`drop table default_categories`.execute(db);
     await sql`delete from kysely_migration where name = '0009-default-categories'`.execute(
         db,

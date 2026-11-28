@@ -36,6 +36,8 @@ import { getLocale, experimentalStaticLocale } from "../runtime.js"
 /** @typedef {{}} Amount_Sparkline_Since_StartInputs */
 /** @typedef {{}} Amount_Sparkline_UpcomingInputs */
 /** @typedef {{}} Api_Error_Account_Not_EmptyInputs */
+/** @typedef {{}} Api_Error_Brand_Logos_DisabledInputs */
+/** @typedef {{}} Api_Error_Brand_Logos_UnavailableInputs */
 /** @typedef {{}} Api_Error_Category_In_UseInputs */
 /** @typedef {{}} Api_Error_Category_Kind_MismatchInputs */
 /** @typedef {{}} Api_Error_Category_Name_TakenInputs */
@@ -820,6 +822,34 @@ export const api_error_account_not_empty = /** @type {((inputs?: Api_Error_Accou
 	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
 	if (locale === "de") return __de.api_error_account_not_empty(inputs)
 	return __en.api_error_account_not_empty(inputs)
+});
+/**
+* | output |
+* | --- |
+* | "Brand logos are switched off for this instance." |
+*
+* @param {Api_Error_Brand_Logos_DisabledInputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+export const api_error_brand_logos_disabled = /** @type {((inputs?: Api_Error_Brand_Logos_DisabledInputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Api_Error_Brand_Logos_DisabledInputs, { locale?: "en" | "de" }, {}>} */ ((inputs = {}, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.api_error_brand_logos_disabled(inputs)
+	return __en.api_error_brand_logos_disabled(inputs)
+});
+/**
+* | output |
+* | --- |
+* | "Brand logos need the logo.dev keys on the server." |
+*
+* @param {Api_Error_Brand_Logos_UnavailableInputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+export const api_error_brand_logos_unavailable = /** @type {((inputs?: Api_Error_Brand_Logos_UnavailableInputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Api_Error_Brand_Logos_UnavailableInputs, { locale?: "en" | "de" }, {}>} */ ((inputs = {}, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.api_error_brand_logos_unavailable(inputs)
+	return __en.api_error_brand_logos_unavailable(inputs)
 });
 /**
 * | output |

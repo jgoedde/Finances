@@ -240,6 +240,20 @@ export const api_error_account_not_empty: ((inputs?: Api_Error_Account_Not_Empty
 /**
 * | output |
 * | --- |
+* | "Brand logos are switched off for this instance." |
+*
+*/
+export const api_error_brand_logos_disabled: ((inputs?: Api_Error_Brand_Logos_DisabledInputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Api_Error_Brand_Logos_DisabledInputs, { locale?: "en" | "de" }, {}>;
+/**
+* | output |
+* | --- |
+* | "Brand logos need the logo.dev keys on the server." |
+*
+*/
+export const api_error_brand_logos_unavailable: ((inputs?: Api_Error_Brand_Logos_UnavailableInputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Api_Error_Brand_Logos_UnavailableInputs, { locale?: "en" | "de" }, {}>;
+/**
+* | output |
+* | --- |
 * | "The category has transactions. Choose where they move." |
 *
 */
@@ -2428,6 +2442,8 @@ export type Amount_Sparkline_SinceInputs = { date: NonNullable<unknown> };
 export type Amount_Sparkline_Since_StartInputs = {};
 export type Amount_Sparkline_UpcomingInputs = {};
 export type Api_Error_Account_Not_EmptyInputs = {};
+export type Api_Error_Brand_Logos_DisabledInputs = {};
+export type Api_Error_Brand_Logos_UnavailableInputs = {};
 export type Api_Error_Category_In_UseInputs = {};
 export type Api_Error_Category_Kind_MismatchInputs = {};
 export type Api_Error_Category_Name_TakenInputs = {};

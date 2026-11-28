@@ -13,3 +13,12 @@ A transaction can show the logo of its counterparty's brand instead of the categ
 - Lookups happen only when a transaction is saved or when a user opts in (backfill), never when a list is shown; showing a logo reads the user's match and a file.
 - A restored backup without `LOGO_DIR` keeps the matches; a missing logo is downloaded again when a user who matched that brand asks for it. The server downloads logos through logo.dev's API (`/v2/brands/logo` with the secret key, 2 credits per logo), never from the logo CDN, which logo.dev's fair use reserves for browsers; a used-up rate limit or credit balance means "not now", never a failed request. Logos of brands nobody matched are never fetched, so the instance is no open logo proxy.
 - Turning the feature off (operator, admin or user) hides logos and stops lookups but keeps the matches.
+
+## Amendments (2026-11-28, after checking the logo.dev docs)
+
+- **Brands are keyed by domain.** Search results carry only a name, a domain and a CDN logo URL; a brand id exists only on the brand endpoints, which cost 5 credits each. A match stores the domain (and the name).
+- **The server never fetches from the logo CDN (`img.logo.dev`).** logo.dev's fair use forbids building a copy from the CDN or proxying it. The server downloads the logos it stores through the API (`GET /v2/brands/logo?domain=…` with the secret key, which returns a signed download URL for about a day, at 256 px webp). Storing logos fetched this way permanently is allowed. The publishable key is used only in the browser.
+- **Candidate logos load straight from the CDN in the browser.** The server builds the CDN URLs (with the publishable key) into the lookup's candidates; only matched logos are served by our API from `LOGO_DIR`.
+- **A logo download costs 2 credits** (the free plan has 500 a month, so about 250 logos), a search about 1 credit per 1,000. Logos are therefore downloaded lazily on the first request to the logo endpoint, never during the backfill, and a `402 insufficient_credits` is treated like a `429`: "not now", never a failed user request.
+- **Limiter:** at most 5 concurrent requests and 100 brand-API requests a minute; no CDN limit, since the server never calls the CDN.
+- **Credits:** "Logos provided by Logo.dev" links to https://logo.dev in the brand dialog and the settings. There is no public page.
