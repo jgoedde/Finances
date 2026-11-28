@@ -16,6 +16,7 @@ import { insightRoutes } from "./features/insights/routes.ts";
 import { adminLinkRoutes, linkRoutes } from "./features/links/routes.ts";
 import { transactionRoutes } from "./features/transactions/routes.ts";
 import { apiError } from "./http/api-error.ts";
+import { type RunInBackground, runDetached } from "./http/background.ts";
 import { type AppEnv, requireAdmin, requireUser } from "./http/session.ts";
 
 /**
@@ -23,7 +24,9 @@ import { type AppEnv, requireAdmin, requireUser } from "./http/session.ts";
  * chained expressions so {@link AppType} keeps their routes: a `.route(...)`
  * or `.get(...)` outside a chain is invisible to the client. Brand logos
  * need a `provider`, the `logoDir` that caches its answers and the
- * `publishableKey` the browser loads candidate logos with.
+ * `publishableKey` the browser loads candidate logos with. Work that
+ * outlives a request goes to `runInBackground` (tests pass one they can
+ * await).
  */
 export function createApp(
     db: DB,
@@ -33,6 +36,7 @@ export function createApp(
         logoDir: string;
         publishableKey: string;
     } | null = null,
+    runInBackground: RunInBackground = runDetached,
 ) {
     const brandCache = brands && {
         ...createBrandCache(brands),
@@ -54,6 +58,7 @@ export function createApp(
         c.set("db", db);
         c.set("auth", auth);
         c.set("brands", brandCache);
+        c.set("runInBackground", runInBackground);
         await next();
     });
 
