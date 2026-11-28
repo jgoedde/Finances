@@ -1,8 +1,10 @@
+import { dirname, join } from "node:path";
 import { serve } from "@hono/node-server";
 import { Hono } from "hono";
 import { createApp } from "./app.ts";
 import { createUser } from "./auth/auth.ts";
 import { bootstrap } from "./bootstrap.ts";
+import { createLogoDevProvider } from "./features/brands/logo-dev.ts";
 import { apiError } from "./http/api-error.ts";
 import { requestLogger } from "./http/request-logger.ts";
 import { staticRoutes } from "./http/static.ts";
@@ -17,7 +19,17 @@ process.on("unhandledRejection", (reason) => {
     process.exit(1);
 });
 
-const { db, auth } = await bootstrap();
+const { db, databasePath, auth } = await bootstrap();
+
+// Brand logos need the logo.dev secret key; they are cached next to the
+// database unless LOGO_DIR says otherwise.
+const logoDevSecretKey = process.env.LOGO_DEV_SECRET_KEY;
+const brands = logoDevSecretKey
+    ? {
+          provider: createLogoDevProvider({ secretKey: logoDevSecretKey }),
+          logoDir: process.env.LOGO_DIR ?? join(dirname(databasePath), "logos"),
+      }
+    : null;
 
 // First start: create the initial admin from the environment.
 const { count } = await db
@@ -43,7 +55,7 @@ if (count === 0) {
 
 const server = new Hono()
     .use("/api/*", requestLogger(logger))
-    .route("/", createApp(db, auth))
+    .route("/", createApp(db, auth, brands))
     .all("/api/*", (c) => apiError(c, "not_found", 404));
 
 // In production the API also serves the built client (same origin).
