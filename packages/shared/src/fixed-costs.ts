@@ -77,7 +77,7 @@ const priceChangesSchema = z
         (changes) =>
             new Set(changes.map((change) => change.date)).size ===
             changes.length,
-        { message: "Duplicate price change date" },
+        { error: "Duplicate price change date" },
     );
 
 export const fixedCostSchema = z.object({
