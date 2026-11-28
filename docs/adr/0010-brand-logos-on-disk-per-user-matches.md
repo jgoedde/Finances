@@ -11,5 +11,5 @@ A transaction can show the logo of its counterparty's brand instead of the categ
 ## Consequences
 
 - Lookups happen only when a transaction is saved or when a user opts in (backfill), never when a list is shown; showing a logo reads the user's match and a file.
-- A restored backup without `LOGO_DIR` keeps the matches; a missing logo is downloaded again from the logo CDN when a user who matched that brand asks for it, which spends no search credits. Logos of brands nobody matched are never fetched, so the instance is no open logo proxy.
+- A restored backup without `LOGO_DIR` keeps the matches; a missing logo is downloaded again when a user who matched that brand asks for it. The server downloads logos through logo.dev's API (`/v2/brands/logo` with the secret key, 2 credits per logo), never from the logo CDN, which logo.dev's fair use reserves for browsers; a used-up rate limit or credit balance means "not now", never a failed request. Logos of brands nobody matched are never fetched, so the instance is no open logo proxy.
 - Turning the feature off (operator, admin or user) hides logos and stops lookups but keeps the matches.
