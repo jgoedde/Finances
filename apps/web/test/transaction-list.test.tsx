@@ -1,4 +1,11 @@
-import { act, render, screen, within } from "@testing-library/react";
+import {
+    act,
+    fireEvent,
+    render,
+    screen,
+    waitFor,
+    within,
+} from "@testing-library/react";
 import { MutationObserver, QueryClientProvider } from "@tanstack/react-query";
 import {
     createMemoryHistory,
@@ -412,5 +419,52 @@ describe("transaction form", () => {
         expect(
             within(form).getByRole("button", { name: "Einnahme" }),
         ).toBeEnabled();
+    });
+});
+
+describe("deleting from a row's menu", () => {
+    it("asks before deleting from a row's menu", async () => {
+        const { main } = await renderApp("/transactions?month=2026-10", {
+            transactions: [bakery],
+        });
+
+        fireEvent.contextMenu(await row(main, "Bäcker"));
+        fireEvent.click(
+            await screen.findByRole("menuitem", { name: "Löschen" }),
+        );
+        const dialog = await screen.findByRole("alertdialog", {
+            name: "Buchung löschen?",
+        });
+        fireEvent.click(
+            within(dialog).getByRole("button", { name: "Abbrechen" }),
+        );
+
+        await waitFor(() =>
+            expect(screen.queryByRole("alertdialog")).not.toBeInTheDocument(),
+        );
+        expect(await row(main, "Bäcker")).toBeInTheDocument();
+    });
+
+    it("deletes from a row's menu once confirmed", async () => {
+        const { main } = await renderApp("/transactions?month=2026-10", {
+            transactions: [bakery],
+        });
+
+        fireEvent.contextMenu(await row(main, "Bäcker"));
+        fireEvent.click(
+            await screen.findByRole("menuitem", { name: "Löschen" }),
+        );
+        const dialog = await screen.findByRole("alertdialog", {
+            name: "Buchung löschen?",
+        });
+        fireEvent.click(
+            within(dialog).getByRole("button", { name: "Löschen" }),
+        );
+
+        await waitFor(() =>
+            expect(
+                within(main).queryByRole("button", { name: /Bäcker/ }),
+            ).not.toBeInTheDocument(),
+        );
     });
 });

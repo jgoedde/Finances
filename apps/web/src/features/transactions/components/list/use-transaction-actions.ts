@@ -7,6 +7,7 @@ import Link from "~icons/material-symbols/link-rounded";
 import Trash from "~icons/material-symbols/delete-outline-rounded";
 import Unlink from "~icons/material-symbols/link-off-rounded";
 import { toast } from "sonner";
+import { confirmAction } from "#/components/confirm-dialog.tsx";
 import { ACTION_TOAST_DURATION } from "#/components/ui/sonner.tsx";
 import { syncLaterHint } from "#/features/sync/connectivity.ts";
 import { useShowInMonth } from "#/features/transactions/components/list/month-landing.ts";
@@ -32,7 +33,7 @@ export interface TransactionAction {
  * What a list row's menu offers: showing it in its unfiltered month while a
  * search or category filter is active, attaching an expense to another one of its
  * day (not for incomes or expenses with attached expenses), detaching an
- * attached expense and deleting without asking. Worked out on demand, from
+ * attached expense and deleting once confirmed. Worked out on demand, from
  * the cache; attaching needs the month of the transaction's date, which
  * holds its attached expenses and the candidates. `onDeleted` runs right
  * after deleting.
@@ -74,6 +75,20 @@ export function useTransactionActions(
         }
     }
 
+    async function confirmDelete() {
+        if (
+            await confirmAction({
+                title: m.transaction_delete_title(),
+                description: m.transaction_delete_description(),
+                confirmLabel: m.action_delete(),
+                destructive: true,
+            })
+        ) {
+            deleteWithUndo(transaction);
+            onDeleted();
+        }
+    }
+
     return (isMonthLoaded) => {
         // Counted from the cache: the view may filter attached expenses out.
         const canAttach =
@@ -105,10 +120,7 @@ export function useTransactionActions(
             {
                 label: m.action_delete(),
                 icon: Trash,
-                onSelect: () => {
-                    deleteWithUndo(transaction);
-                    onDeleted();
-                },
+                onSelect: () => void confirmDelete(),
             },
         ].filter((action) => action !== false);
     };
