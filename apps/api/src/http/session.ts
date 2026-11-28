@@ -3,6 +3,7 @@ import type { Auth } from "../auth/auth.ts";
 import type { DB } from "../db/database.ts";
 import type { BrandCache } from "../features/brands/brand-cache.ts";
 import { apiError } from "./api-error.ts";
+import type { RunInBackground } from "./background.ts";
 
 export interface AppEnv {
     Variables: {
@@ -22,6 +23,11 @@ export interface AppEnv {
          * browser's candidate logo URLs only.
          */
         brands: (BrandCache & { publishableKey: string }) | null;
+
+        /**
+         * Set for every request by `createApp`.
+         */
+        runInBackground: RunInBackground;
 
         /**
          * Set by `requireUser`.

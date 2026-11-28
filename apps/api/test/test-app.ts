@@ -8,6 +8,7 @@ import { authOptions, createAuth, createUser } from "#/auth/auth.ts";
 import { openDatabase } from "#/db/database.ts";
 import type { BrandProvider } from "#/features/brands/brand-provider.ts";
 import { migrate } from "#/db/migrate.ts";
+import type { RunInBackground } from "#/http/background.ts";
 import { requestLogger } from "#/http/request-logger.ts";
 
 const BASE_URL = "http://localhost:3000";
@@ -63,7 +64,24 @@ export async function createTestApp({
               logoDir: logoDir ?? (await mkdtemp(join(tmpdir(), "logos-"))),
           }
         : null;
-    app.route("/", createApp(db, auth, brands));
+    const tasks = new Set<Promise<void>>();
+    const runInBackground: RunInBackground = (_name, task) => {
+        const promise = task().finally(() => tasks.delete(promise));
+        // Rejections surface in `backgroundTasks()`.
+        promise.catch(() => {});
+        tasks.add(promise);
+    };
+    app.route("/", createApp(db, auth, brands, runInBackground));
+
+    /**
+     * Waits until the background tasks (and any they started) are done;
+     * rejects if one failed.
+     */
+    async function backgroundTasks() {
+        while (tasks.size > 0) {
+            await Promise.all(tasks);
+        }
+    }
 
     async function request(path: string, init: RequestInit = {}) {
         const headers = new Headers(init.headers);
@@ -106,7 +124,7 @@ export async function createTestApp({
         return { id: user.id, client: await login(username) };
     }
 
-    return { db, request, login, signUp };
+    return { db, request, login, signUp, backgroundTasks };
 }
 
 export function transactionBody(overrides: Record<string, unknown> = {}) {
