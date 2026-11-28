@@ -6,7 +6,7 @@ import { isInstanceSwitchOn } from "#/features/brands/brand-logos.ts";
  */
 export const getInstanceBrandLogos = factory.createHandlers(async (c) =>
     c.json({
-        available: c.var.brandLogosAvailable,
+        available: c.var.brands !== null,
         enabled: await isInstanceSwitchOn(c.var.db),
     }),
 );

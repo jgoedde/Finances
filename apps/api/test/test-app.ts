@@ -1,8 +1,12 @@
+import { mkdtemp } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { Hono } from "hono";
 import type { Logger } from "pino";
 import { createApp } from "#/app.ts";
 import { authOptions, createAuth, createUser } from "#/auth/auth.ts";
 import { openDatabase } from "#/db/database.ts";
+import type { BrandProvider } from "#/features/brands/brand-provider.ts";
 import { migrate } from "#/db/migrate.ts";
 import { requestLogger } from "#/http/request-logger.ts";
 
@@ -20,16 +24,20 @@ export type Client = (path: string, init?: RequestInit) => Promise<Response>;
 
 /**
  * A fresh app on an in-memory database (or `filename`); logs requests to
- * `logger` if given. `brandLogosAvailable` stands for the logo.dev keys.
+ * `logger` if given. Brand logos come from `brandProvider` (see
+ * `fakeBrandProvider`), cached in `logoDir` (a new temp dir by default; pass
+ * the same one to recreate the app on the same cache).
  */
 export async function createTestApp({
     logger,
     filename = ":memory:",
-    brandLogosAvailable = false,
+    brandProvider,
+    logoDir,
 }: {
     logger?: Logger;
     filename?: string;
-    brandLogosAvailable?: boolean;
+    brandProvider?: BrandProvider;
+    logoDir?: string;
 } = {}) {
     const db = openDatabase(filename);
     const config = {
@@ -48,7 +56,13 @@ export async function createTestApp({
     if (logger) {
         app.use("/api/*", requestLogger(logger));
     }
-    app.route("/", createApp(db, auth, { brandLogosAvailable }));
+    const brands = brandProvider
+        ? {
+              provider: brandProvider,
+              logoDir: logoDir ?? (await mkdtemp(join(tmpdir(), "logos-"))),
+          }
+        : null;
+    app.route("/", createApp(db, auth, brands));
 
     async function request(path: string, init: RequestInit = {}) {
         const headers = new Headers(init.headers);

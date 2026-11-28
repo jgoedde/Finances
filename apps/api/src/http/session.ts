@@ -1,6 +1,7 @@
 import { createMiddleware } from "hono/factory";
 import type { Auth } from "../auth/auth.ts";
 import type { DB } from "../db/database.ts";
+import type { BrandCache } from "../features/brands/brand-cache.ts";
 import { apiError } from "./api-error.ts";
 
 export interface AppEnv {
@@ -16,10 +17,10 @@ export interface AppEnv {
         auth: Auth;
 
         /**
-         * Set for every request by `createApp`: the operator set the
-         * logo.dev keys.
+         * Set for every request by `createApp`; `null` without a brand
+         * provider (no logo.dev key).
          */
-        brandLogosAvailable: boolean;
+        brands: BrandCache | null;
 
         /**
          * Set by `requireUser`.

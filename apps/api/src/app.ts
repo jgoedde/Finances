@@ -6,6 +6,8 @@ import {
     categoryRoutes,
     fixedCostCategoryRoutes,
 } from "./features/categories/routes.ts";
+import type { BrandProvider } from "./features/brands/brand-provider.ts";
+import { createBrandCache } from "./features/brands/brand-cache.ts";
 import { adminBrandLogoRoutes, brandRoutes } from "./features/brands/routes.ts";
 import { defaultCategoryRoutes } from "./features/default-categories/routes.ts";
 import { dataTransferRoutes } from "./features/data-transfer/routes.ts";
@@ -16,23 +18,18 @@ import { transactionRoutes } from "./features/transactions/routes.ts";
 import { apiError } from "./http/api-error.ts";
 import { type AppEnv, requireAdmin, requireUser } from "./http/session.ts";
 
-interface AppOptions {
-    /**
-     * The operator set the logo.dev keys (ADR 0010).
-     */
-    brandLogosAvailable?: boolean;
-}
-
 /**
  * The API under `/api`. The routers the web client calls are mounted in
  * chained expressions so {@link AppType} keeps their routes: a `.route(...)`
- * or `.get(...)` outside a chain is invisible to the client.
+ * or `.get(...)` outside a chain is invisible to the client. Brand logos
+ * need a `provider` and the `logoDir` that caches its answers.
  */
 export function createApp(
     db: DB,
     auth: Auth,
-    { brandLogosAvailable = false }: AppOptions = {},
+    brands: { provider: BrandProvider; logoDir: string } | null = null,
 ) {
+    const brandCache = brands && createBrandCache(brands);
     const app = new Hono<AppEnv>().basePath("/api");
 
     // Replaces Hono's default handler, which writes to `console.error`; the
@@ -48,7 +45,7 @@ export function createApp(
     app.use(async (c, next) => {
         c.set("db", db);
         c.set("auth", auth);
-        c.set("brandLogosAvailable", brandLogosAvailable);
+        c.set("brands", brandCache);
         await next();
     });
 

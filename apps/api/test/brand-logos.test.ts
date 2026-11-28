@@ -3,6 +3,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import type { BrandLogosStatus, InstanceBrandLogos } from "@finances/shared";
+import { fakeBrandProvider } from "./fake-brand-provider.ts";
 import { type Client, createTestApp, json } from "./test-app.ts";
 
 const status = (client: Client) =>
@@ -23,7 +24,9 @@ const setUserSwitch = (client: Client, enabled: boolean) =>
     });
 
 async function setUp({ keys }: { keys: boolean }) {
-    const app = await createTestApp({ brandLogosAvailable: keys });
+    const app = await createTestApp({
+        brandProvider: keys ? fakeBrandProvider() : undefined,
+    });
     const admin = (await app.signUp("admin", "admin")).client;
     const alice = (await app.signUp("alice")).client;
     return { app, admin, alice };
@@ -138,7 +141,7 @@ describe("brand logos availability", () => {
             const filename = join(dir, "finances.db");
             const before = await createTestApp({
                 filename,
-                brandLogosAvailable: true,
+                brandProvider: fakeBrandProvider(),
             });
             const admin = (await before.signUp("admin", "admin")).client;
             const alice = (await before.signUp("alice")).client;

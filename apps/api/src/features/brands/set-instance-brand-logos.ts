@@ -11,7 +11,7 @@ export const setInstanceBrandLogos = factory.createHandlers(
     validate("json", brandLogosSwitchSchema),
     async (c) => {
         const { enabled } = c.req.valid("json");
-        const available = c.var.brandLogosAvailable;
+        const available = c.var.brands !== null;
         if (enabled && !available) {
             return apiError(c, "brand_logos_unavailable", 409);
         }

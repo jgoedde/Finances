@@ -6,10 +6,6 @@ import { brandLogosStatus } from "#/features/brands/brand-logos.ts";
  */
 export const getBrandLogosStatus = factory.createHandlers(async (c) =>
     c.json(
-        await brandLogosStatus(
-            c.var.db,
-            c.var.brandLogosAvailable,
-            c.var.userId,
-        ),
+        await brandLogosStatus(c.var.db, c.var.brands !== null, c.var.userId),
     ),
 );

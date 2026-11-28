@@ -11,9 +11,9 @@ import { brandLogosStatus } from "#/features/brands/brand-logos.ts";
 export const setUserBrandLogos = factory.createHandlers(
     validate("json", brandLogosSwitchSchema),
     async (c) => {
-        const { db, brandLogosAvailable, userId } = c.var;
+        const { db, brands, userId } = c.var;
         const { enabled } = c.req.valid("json");
-        const before = await brandLogosStatus(db, brandLogosAvailable, userId);
+        const before = await brandLogosStatus(db, brands !== null, userId);
         if (enabled && !before.instanceEnabled) {
             return apiError(c, "brand_logos_disabled", 409);
         }
