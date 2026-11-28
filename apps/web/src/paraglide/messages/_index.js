@@ -64,6 +64,7 @@ import { getLocale, experimentalStaticLocale } from "../runtime.js"
 /** @typedef {{}} Auth_PasswordInputs */
 /** @typedef {{}} Auth_UsernameInputs */
 /** @typedef {{}} Brand_AttributionInputs */
+/** @typedef {{ counterparty: NonNullable<unknown> }} Brand_ChangeInputs */
 /** @typedef {{ counterparty: NonNullable<unknown> }} Brand_Dialog_DescriptionInputs */
 /** @typedef {{ counterparty: NonNullable<unknown> }} Brand_Dialog_TitleInputs */
 /** @typedef {{}} Brand_LaterInputs */
@@ -1229,6 +1230,20 @@ export const brand_attribution = /** @type {((inputs?: Brand_AttributionInputs, 
 	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
 	if (locale === "de") return __de.brand_attribution(inputs)
 	return __en.brand_attribution(inputs)
+});
+/**
+* | output |
+* | --- |
+* | "Change the logo for “{counterparty}”" |
+*
+* @param {Brand_ChangeInputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+export const brand_change = /** @type {((inputs: Brand_ChangeInputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Brand_ChangeInputs, { locale?: "en" | "de" }, {}>} */ ((inputs, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.brand_change(inputs)
+	return __en.brand_change(inputs)
 });
 /**
 * | output |

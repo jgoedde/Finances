@@ -116,6 +116,7 @@
     "brand_more_matches": "Weitere Treffer ({count})",
     "brand_later": "Später",
     "brand_match_failed": "Das Logo konnte nicht gespeichert werden.",
+    "brand_change": "Logo für „{counterparty}“ ändern",
     "settings_export_description": "Lade alle Deine Geldbewegungen, Kategorien und Fixkosten als Datei herunter. Du kannst sie später in ein neues Konto importieren.",
     "settings_export_failed": "Der Export ist fehlgeschlagen.",
     "settings_import_description": "Übernimm einen Export. Deine Kategorien werden dabei ersetzt. Enthält Dein Konto schon Geldbewegungen oder Fixkosten, kannst Du alles durch die Datei ersetzen.",

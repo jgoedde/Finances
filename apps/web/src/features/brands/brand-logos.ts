@@ -1,7 +1,11 @@
 import { queryOptions, useQuery } from "@tanstack/react-query";
 import { type BrandMatch, counterpartyKey } from "@finances/shared";
 import { api, unwrap } from "#/api/api-client.ts";
-import { useBrandLogosStatus } from "#/features/brands/brand-queries.ts";
+import {
+    BRAND_MATCHES_KEY,
+    brandLogosOn,
+    useBrandLogosStatus,
+} from "#/features/brands/brand-queries.ts";
 
 /**
  * The service worker's runtime cache for logos (`vite.config.ts`).
@@ -38,8 +42,8 @@ async function warmLogoCache(matches: BrandMatch[]) {
     }
 }
 
-const brandMatchesQuery = queryOptions({
-    queryKey: ["brand-matches"],
+export const brandMatchesQuery = queryOptions({
+    queryKey: BRAND_MATCHES_KEY,
     queryFn: async () => {
         const matches = await unwrap(api.brands.matches.$get());
         void warmLogoCache(matches);
@@ -58,12 +62,7 @@ function byCounterpartyKey(matches: BrandMatch[]) {
 export function useBrandLogo(
     counterparty: string,
 ): { name: string; src: string } | null {
-    const status = useBrandLogosStatus();
-    const enabled =
-        status != null &&
-        status.available &&
-        status.instanceEnabled &&
-        status.userEnabled;
+    const enabled = brandLogosOn(useBrandLogosStatus());
     const matches = useQuery({
         ...brandMatchesQuery,
         enabled,
