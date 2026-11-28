@@ -58,6 +58,26 @@ export default defineConfig({
                 navigateFallback: "/index.html",
                 // API requests must reach the server, never the SPA shell.
                 navigateFallbackDenylist: [/^\/api\//],
+                runtimeCaching: [
+                    {
+                        // Matched brand logos never change (the API sends
+                        // them immutable), so they show offline too. Only
+                        // 200s: a 404 or a 503 ("not now") must be asked
+                        // again. The cache name is `LOGO_CACHE` in
+                        // `features/brands/brand-logos.ts`.
+                        urlPattern: ({ url }) =>
+                            url.pathname.startsWith("/api/brands/logos/"),
+                        handler: "CacheFirst",
+                        options: {
+                            cacheName: "brand-logos",
+                            expiration: {
+                                maxEntries: 1000,
+                                maxAgeSeconds: 365 * 24 * 60 * 60,
+                            },
+                            cacheableResponse: { statuses: [200] },
+                        },
+                    },
+                ],
             },
         }),
     ],
