@@ -31,3 +31,15 @@ export async function brandLogosStatus(
         userEnabled: row?.brand_logos === 1,
     };
 }
+
+/**
+ * Whether lookups may send `userId`'s counterparty names to the provider.
+ */
+export async function isBrandLogosOn(
+    db: DB,
+    available: boolean,
+    userId: string,
+): Promise<boolean> {
+    const status = await brandLogosStatus(db, available, userId);
+    return status.instanceEnabled && status.userEnabled;
+}

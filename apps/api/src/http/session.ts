@@ -18,9 +18,10 @@ export interface AppEnv {
 
         /**
          * Set for every request by `createApp`; `null` without a brand
-         * provider (no logo.dev key).
+         * provider (no logo.dev key). The publishable key is for the
+         * browser's candidate logo URLs only.
          */
-        brands: BrandCache | null;
+        brands: (BrandCache & { publishableKey: string }) | null;
 
         /**
          * Set by `requireUser`.

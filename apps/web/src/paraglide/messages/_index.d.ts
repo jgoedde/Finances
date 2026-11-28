@@ -254,6 +254,13 @@ export const api_error_brand_logos_unavailable: ((inputs?: Api_Error_Brand_Logos
 /**
 * | output |
 * | --- |
+* | "Logo.dev can't be reached right now. Try again later." |
+*
+*/
+export const api_error_brand_lookup_unavailable: ((inputs?: Api_Error_Brand_Lookup_UnavailableInputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Api_Error_Brand_Lookup_UnavailableInputs, { locale?: "en" | "de" }, {}>;
+/**
+* | output |
+* | --- |
 * | "The category has transactions. Choose where they move." |
 *
 */
@@ -342,6 +349,13 @@ export const api_error_price_change_out_of_range: ((inputs?: Api_Error_Price_Cha
 *
 */
 export const api_error_unauthorized: ((inputs?: Api_Error_UnauthorizedInputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Api_Error_UnauthorizedInputs, { locale?: "en" | "de" }, {}>;
+/**
+* | output |
+* | --- |
+* | "That brand isn't one of the matches for this name." |
+*
+*/
+export const api_error_unknown_brand: ((inputs?: Api_Error_Unknown_BrandInputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Api_Error_Unknown_BrandInputs, { locale?: "en" | "de" }, {}>;
 /**
 * | output |
 * | --- |
@@ -2444,6 +2458,7 @@ export type Amount_Sparkline_UpcomingInputs = {};
 export type Api_Error_Account_Not_EmptyInputs = {};
 export type Api_Error_Brand_Logos_DisabledInputs = {};
 export type Api_Error_Brand_Logos_UnavailableInputs = {};
+export type Api_Error_Brand_Lookup_UnavailableInputs = {};
 export type Api_Error_Category_In_UseInputs = {};
 export type Api_Error_Category_Kind_MismatchInputs = {};
 export type Api_Error_Category_Name_TakenInputs = {};
@@ -2457,6 +2472,7 @@ export type Api_Error_Main_Expense_KindInputs = {};
 export type Api_Error_Not_FoundInputs = {};
 export type Api_Error_Price_Change_Out_Of_RangeInputs = {};
 export type Api_Error_UnauthorizedInputs = {};
+export type Api_Error_Unknown_BrandInputs = {};
 export type Api_Error_Unknown_CategoryInputs = {};
 export type Api_Error_Unknown_UserInputs = {};
 export type Api_Error_Username_RequiredInputs = {};

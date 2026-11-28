@@ -150,6 +150,16 @@ export interface UserSettingsTable {
     brand_logos: 0 | 1;
 }
 
+/**
+ * A user's brand per counterparty; both brand columns `null` for "no brand".
+ */
+export interface BrandMatchesTable {
+    user_id: string;
+    counterparty_key: string;
+    brand_domain: string | null;
+    brand_name: string | null;
+}
+
 export interface Database {
     categories: CategoriesTable;
     default_categories: DefaultCategoriesTable;
@@ -161,6 +171,7 @@ export interface Database {
     invites: InvitesTable;
     instance_settings: InstanceSettingsTable;
     user_settings: UserSettingsTable;
+    brand_matches: BrandMatchesTable;
 
     /**
      * Read-only view of the better-auth user table.
