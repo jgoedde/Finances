@@ -10,6 +10,7 @@ import { TRANSACTION_MUTATION_KEY } from "#/features/transactions/pending-change
 import { Toaster } from "#/components/ui/sonner.tsx";
 import { ConfirmDialog } from "#/components/confirm-dialog.tsx";
 import { MainExpensePicker } from "#/features/transactions/components/list/main-expense-picker.tsx";
+import { BrandDialog } from "#/features/brands/brand-dialog.tsx";
 import { initPWA } from "#/pwa.ts";
 import { toast } from "sonner";
 import { useEffect } from "react";
@@ -88,6 +89,7 @@ function RootComponent() {
             <Toaster />
             <ConfirmDialog />
             <MainExpensePicker />
+            <BrandDialog />
         </>
     );
 }

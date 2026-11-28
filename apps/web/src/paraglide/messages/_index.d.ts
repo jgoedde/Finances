@@ -436,6 +436,48 @@ export const brand_attribution: ((inputs?: Brand_AttributionInputs, options?: { 
 /**
 * | output |
 * | --- |
+* | "Applies to every transaction with “{counterparty}”. You can change it with the logo in the transaction." |
+*
+*/
+export const brand_dialog_description: ((inputs: Brand_Dialog_DescriptionInputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Brand_Dialog_DescriptionInputs, { locale?: "en" | "de" }, {}>;
+/**
+* | output |
+* | --- |
+* | "Which logo fits “{counterparty}”?" |
+*
+*/
+export const brand_dialog_title: ((inputs: Brand_Dialog_TitleInputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Brand_Dialog_TitleInputs, { locale?: "en" | "de" }, {}>;
+/**
+* | output |
+* | --- |
+* | "Later" |
+*
+*/
+export const brand_later: ((inputs?: Brand_LaterInputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Brand_LaterInputs, { locale?: "en" | "de" }, {}>;
+/**
+* | output |
+* | --- |
+* | "Couldn't save the logo." |
+*
+*/
+export const brand_match_failed: ((inputs?: Brand_Match_FailedInputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Brand_Match_FailedInputs, { locale?: "en" | "de" }, {}>;
+/**
+* | output |
+* | --- |
+* | "More matches ({count})" |
+*
+*/
+export const brand_more_matches: ((inputs: Brand_More_MatchesInputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Brand_More_MatchesInputs, { locale?: "en" | "de" }, {}>;
+/**
+* | output |
+* | --- |
+* | "No logo" |
+*
+*/
+export const brand_no_logo: ((inputs?: Brand_No_LogoInputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Brand_No_LogoInputs, { locale?: "en" | "de" }, {}>;
+/**
+* | output |
+* | --- |
 * | "Offline, you can only view categories." |
 *
 */
@@ -2533,6 +2575,12 @@ export type App_NameInputs = {};
 export type Auth_PasswordInputs = {};
 export type Auth_UsernameInputs = {};
 export type Brand_AttributionInputs = {};
+export type Brand_Dialog_DescriptionInputs = { counterparty: NonNullable<unknown> };
+export type Brand_Dialog_TitleInputs = { counterparty: NonNullable<unknown> };
+export type Brand_LaterInputs = {};
+export type Brand_Match_FailedInputs = {};
+export type Brand_More_MatchesInputs = { count: NonNullable<unknown> };
+export type Brand_No_LogoInputs = {};
 export type Categories_OfflineInputs = {};
 export type Categories_Tab_ExpenseInputs = {};
 export type Categories_Tab_IncomeInputs = {};

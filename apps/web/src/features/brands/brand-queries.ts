@@ -101,3 +101,44 @@ export function useSetInstanceBrandLogos() {
             ]),
     });
 }
+
+const BRAND_MATCHES_KEY = ["brand-matches"];
+
+/**
+ * Records the user's brand for a counterparty (a candidate's domain, or
+ * `null` for "no brand"). Online-only.
+ */
+export function useSetBrandMatch() {
+    const queryClient = useQueryClient();
+    return useMutation({
+        mutationFn: (json: { counterparty: string; domain: string | null }) =>
+            unwrap(api.brands.matches.$put({ json })),
+        onError: (error) => {
+            toast.error(
+                apiErrorMessage(apiErrorCode(error)) ?? m.brand_match_failed(),
+            );
+        },
+        onSettled: () =>
+            queryClient.invalidateQueries({ queryKey: BRAND_MATCHES_KEY }),
+    });
+}
+
+/**
+ * Looks up a counterparty's brand. A certain or empty result records the
+ * match on the server, so the matches are refetched then; an `uncertain`
+ * result is for the brand dialog (`chooseBrand`). Online-only.
+ */
+export function useLookUpBrand() {
+    const queryClient = useQueryClient();
+    return useMutation({
+        mutationFn: (counterparty: string) =>
+            unwrap(api.brands.lookup.$post({ json: { counterparty } })),
+        onSuccess: async (lookup) => {
+            if (lookup.status === "matched" || lookup.status === "no_brand") {
+                await queryClient.invalidateQueries({
+                    queryKey: BRAND_MATCHES_KEY,
+                });
+            }
+        },
+    });
+}

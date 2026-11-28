@@ -62,6 +62,12 @@
 /** @typedef {{}} Auth_PasswordInputs */
 /** @typedef {{}} Auth_UsernameInputs */
 /** @typedef {{}} Brand_AttributionInputs */
+/** @typedef {{ counterparty: NonNullable<unknown> }} Brand_Dialog_DescriptionInputs */
+/** @typedef {{ counterparty: NonNullable<unknown> }} Brand_Dialog_TitleInputs */
+/** @typedef {{}} Brand_LaterInputs */
+/** @typedef {{}} Brand_Match_FailedInputs */
+/** @typedef {{ count: NonNullable<unknown> }} Brand_More_MatchesInputs */
+/** @typedef {{}} Brand_No_LogoInputs */
 /** @typedef {{}} Categories_OfflineInputs */
 /** @typedef {{}} Categories_Tab_ExpenseInputs */
 /** @typedef {{}} Categories_Tab_IncomeInputs */
@@ -601,6 +607,30 @@ export const auth_username = /** @type {(inputs: Auth_UsernameInputs) => Localiz
 
 export const brand_attribution = /** @type {(inputs: Brand_AttributionInputs) => LocalizedString} */ () => {
 	return /** @type {LocalizedString} */ (`Logos provided by Logo.dev`)
+};
+
+export const brand_dialog_description = /** @type {(inputs: Brand_Dialog_DescriptionInputs) => LocalizedString} */ (i) => {
+	return /** @type {LocalizedString} */ (`Applies to every transaction with “${i?.counterparty}”. You can change it with the logo in the transaction.`)
+};
+
+export const brand_dialog_title = /** @type {(inputs: Brand_Dialog_TitleInputs) => LocalizedString} */ (i) => {
+	return /** @type {LocalizedString} */ (`Which logo fits “${i?.counterparty}”?`)
+};
+
+export const brand_later = /** @type {(inputs: Brand_LaterInputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Later`)
+};
+
+export const brand_match_failed = /** @type {(inputs: Brand_Match_FailedInputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Couldn't save the logo.`)
+};
+
+export const brand_more_matches = /** @type {(inputs: Brand_More_MatchesInputs) => LocalizedString} */ (i) => {
+	return /** @type {LocalizedString} */ (`More matches (${i?.count})`)
+};
+
+export const brand_no_logo = /** @type {(inputs: Brand_No_LogoInputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`No logo`)
 };
 
 export const categories_offline = /** @type {(inputs: Categories_OfflineInputs) => LocalizedString} */ () => {
