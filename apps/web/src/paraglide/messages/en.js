@@ -24,6 +24,9 @@
 /** @typedef {{}} Action_Sign_OutInputs */
 /** @typedef {{}} Action_UndoInputs */
 /** @typedef {{}} Action_UpdateInputs */
+/** @typedef {{}} Admin_Brand_Logos_DescriptionInputs */
+/** @typedef {{}} Admin_Brand_Logos_FailedInputs */
+/** @typedef {{}} Admin_Brand_Logos_TitleInputs */
 /** @typedef {{}} Admin_Default_Categories_DescriptionInputs */
 /** @typedef {{}} Admin_Default_Categories_HintInputs */
 /** @typedef {{}} Admin_Default_Categories_OpenInputs */
@@ -56,6 +59,7 @@
 /** @typedef {{}} App_NameInputs */
 /** @typedef {{}} Auth_PasswordInputs */
 /** @typedef {{}} Auth_UsernameInputs */
+/** @typedef {{}} Brand_AttributionInputs */
 /** @typedef {{}} Categories_OfflineInputs */
 /** @typedef {{}} Categories_Tab_ExpenseInputs */
 /** @typedef {{}} Categories_Tab_IncomeInputs */
@@ -234,6 +238,9 @@
 /** @typedef {{}} Search_No_Results_HintInputs */
 /** @typedef {{}} Search_OfflineInputs */
 /** @typedef {{}} Search_PlaceholderInputs */
+/** @typedef {{}} Settings_Brand_LogosInputs */
+/** @typedef {{}} Settings_Brand_Logos_DescriptionInputs */
+/** @typedef {{}} Settings_Brand_Logos_FailedInputs */
 /** @typedef {{}} Settings_Categories_DescriptionInputs */
 /** @typedef {{}} Settings_Categories_OpenInputs */
 /** @typedef {{}} Settings_Export_DescriptionInputs */
@@ -442,6 +449,18 @@ export const action_update = /** @type {(inputs: Action_UpdateInputs) => Localiz
 	return /** @type {LocalizedString} */ (`Update`)
 };
 
+export const admin_brand_logos_description = /** @type {(inputs: Admin_Brand_Logos_DescriptionInputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Lets users opt in to logos from Logo.dev next to their transactions. Each user decides for themselves.`)
+};
+
+export const admin_brand_logos_failed = /** @type {(inputs: Admin_Brand_Logos_FailedInputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Couldn't change brand logos for the instance.`)
+};
+
+export const admin_brand_logos_title = /** @type {(inputs: Admin_Brand_Logos_TitleInputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Brand logos`)
+};
+
 export const admin_default_categories_description = /** @type {(inputs: Admin_Default_Categories_DescriptionInputs) => LocalizedString} */ () => {
 	return /** @type {LocalizedString} */ (`Choose the categories every new user starts with.`)
 };
@@ -568,6 +587,10 @@ export const auth_password = /** @type {(inputs: Auth_PasswordInputs) => Localiz
 
 export const auth_username = /** @type {(inputs: Auth_UsernameInputs) => LocalizedString} */ () => {
 	return /** @type {LocalizedString} */ (`Username`)
+};
+
+export const brand_attribution = /** @type {(inputs: Brand_AttributionInputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Logos provided by Logo.dev`)
 };
 
 export const categories_offline = /** @type {(inputs: Categories_OfflineInputs) => LocalizedString} */ () => {
@@ -1289,6 +1312,18 @@ export const search_offline = /** @type {(inputs: Search_OfflineInputs) => Local
 
 export const search_placeholder = /** @type {(inputs: Search_PlaceholderInputs) => LocalizedString} */ () => {
 	return /** @type {LocalizedString} */ (`Search transactions`)
+};
+
+export const settings_brand_logos = /** @type {(inputs: Settings_Brand_LogosInputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Brand logos`)
+};
+
+export const settings_brand_logos_description = /** @type {(inputs: Settings_Brand_Logos_DescriptionInputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Shows the logo of the shop or brand next to a transaction. To find it, the server sends the names of where you spend or get money to Logo.dev, never amounts or dates.`)
+};
+
+export const settings_brand_logos_failed = /** @type {(inputs: Settings_Brand_Logos_FailedInputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Couldn't change the brand logo setting.`)
 };
 
 export const settings_categories_description = /** @type {(inputs: Settings_Categories_DescriptionInputs) => LocalizedString} */ () => {

@@ -104,6 +104,10 @@
     "settings_location": "Standort speichern",
     "settings_location_description": "Neue Geldbewegungen speichern, wo dieses Gerät beim Erfassen war. Gilt nur für dieses Gerät.",
     "settings_location_denied": "Der Standortzugriff ist blockiert. Erlaube ihn für diese App in den Browser- oder Systemeinstellungen.",
+    "settings_brand_logos": "Markenlogos",
+    "settings_brand_logos_description": "Zeigt das Logo des Geschäfts oder der Marke neben einer Geldbewegung. Um es zu finden, schickt der Server die Namen, bei denen Du Geld ausgibst oder bekommst, an Logo.dev, nie Beträge oder Datumsangaben.",
+    "settings_brand_logos_failed": "Die Einstellung für Markenlogos konnte nicht geändert werden.",
+    "brand_attribution": "Logos provided by Logo.dev",
     "settings_export_description": "Lade alle Deine Geldbewegungen, Kategorien und Fixkosten als Datei herunter. Du kannst sie später in ein neues Konto importieren.",
     "settings_export_failed": "Der Export ist fehlgeschlagen.",
     "settings_import_description": "Übernimm einen Export. Deine Kategorien werden dabei ersetzt. Enthält Dein Konto schon Geldbewegungen oder Fixkosten, kannst Du alles durch die Datei ersetzen.",
@@ -443,5 +447,8 @@
     "admin_default_categories_description": "Lege fest, mit welchen Kategorien neue Nutzer starten.",
     "admin_default_categories_open": "Standardkategorien verwalten",
     "admin_default_categories_hint": "Neue Nutzer erhalten eine Kopie dieser Kategorien. Änderungen wirken sich nicht auf bestehende Nutzer aus.",
+    "admin_brand_logos_title": "Markenlogos",
+    "admin_brand_logos_description": "Erlaubt Nutzern, Logos von Logo.dev neben ihren Geldbewegungen einzuschalten. Jeder Nutzer entscheidet selbst.",
+    "admin_brand_logos_failed": "Markenlogos konnten für die Instanz nicht geändert werden.",
     "admin_default_category_delete_description": "Neue Nutzer erhalten diese Kategorie nicht mehr. Bestehende Nutzer behalten ihre."
 }
