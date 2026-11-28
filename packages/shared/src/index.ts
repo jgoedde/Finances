@@ -12,6 +12,7 @@ export * from "./formatting.ts";
 export * from "./calendar.ts";
 export * from "./spending.ts";
 export * from "./counterparties.ts";
+export * from "./brands.ts";
 export {
     findPatterns,
     firstPatternMonth,

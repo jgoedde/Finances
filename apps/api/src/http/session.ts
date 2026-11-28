@@ -16,6 +16,12 @@ export interface AppEnv {
         auth: Auth;
 
         /**
+         * Set for every request by `createApp`: the operator set the
+         * logo.dev keys.
+         */
+        brandLogosAvailable: boolean;
+
+        /**
          * Set by `requireUser`.
          */
         userId: string;

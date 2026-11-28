@@ -17,7 +17,7 @@ process.on("unhandledRejection", (reason) => {
     process.exit(1);
 });
 
-const { db, auth } = await bootstrap();
+const { db, auth, brandConfig } = await bootstrap();
 
 // First start: create the initial admin from the environment.
 const { count } = await db
@@ -43,7 +43,10 @@ if (count === 0) {
 
 const server = new Hono()
     .use("/api/*", requestLogger(logger))
-    .route("/", createApp(db, auth))
+    .route(
+        "/",
+        createApp(db, auth, { brandLogosAvailable: brandConfig !== null }),
+    )
     .all("/api/*", (c) => apiError(c, "not_found", 404));
 
 // In production the API also serves the built client (same origin).

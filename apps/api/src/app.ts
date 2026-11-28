@@ -6,6 +6,7 @@ import {
     categoryRoutes,
     fixedCostCategoryRoutes,
 } from "./features/categories/routes.ts";
+import { adminBrandLogoRoutes, brandRoutes } from "./features/brands/routes.ts";
 import { defaultCategoryRoutes } from "./features/default-categories/routes.ts";
 import { dataTransferRoutes } from "./features/data-transfer/routes.ts";
 import { fixedCostRoutes } from "./features/fixed-costs/routes.ts";
@@ -15,12 +16,23 @@ import { transactionRoutes } from "./features/transactions/routes.ts";
 import { apiError } from "./http/api-error.ts";
 import { type AppEnv, requireAdmin, requireUser } from "./http/session.ts";
 
+interface AppOptions {
+    /**
+     * The operator set the logo.dev keys (ADR 0010).
+     */
+    brandLogosAvailable?: boolean;
+}
+
 /**
  * The API under `/api`. The routers the web client calls are mounted in
  * chained expressions so {@link AppType} keeps their routes: a `.route(...)`
  * or `.get(...)` outside a chain is invisible to the client.
  */
-export function createApp(db: DB, auth: Auth) {
+export function createApp(
+    db: DB,
+    auth: Auth,
+    { brandLogosAvailable = false }: AppOptions = {},
+) {
     const app = new Hono<AppEnv>().basePath("/api");
 
     // Replaces Hono's default handler, which writes to `console.error`; the
@@ -36,6 +48,7 @@ export function createApp(db: DB, auth: Auth) {
     app.use(async (c, next) => {
         c.set("db", db);
         c.set("auth", auth);
+        c.set("brandLogosAvailable", brandLogosAvailable);
         await next();
     });
 
@@ -47,7 +60,8 @@ export function createApp(db: DB, auth: Auth) {
     const adminRoutes = new Hono<AppEnv>()
         .use(requireAdmin)
         .route("/", adminLinkRoutes)
-        .route("/default-categories", defaultCategoryRoutes);
+        .route("/default-categories", defaultCategoryRoutes)
+        .route("/brand-logos", adminBrandLogoRoutes);
     // Mounted at the root after the public routes, so `requireUser` guards
     // everything below them (an unknown path without a session answers 401
     // rather than 404).
@@ -59,6 +73,7 @@ export function createApp(db: DB, auth: Auth) {
         .route("/fixed-costs", fixedCostRoutes)
         .route("/insights", insightRoutes)
         .route("/data", dataTransferRoutes)
+        .route("/brands", brandRoutes)
         .route("/admin", adminRoutes);
 
     return app.route("/links", linkRoutes).route("/", userRoutes);

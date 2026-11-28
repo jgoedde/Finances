@@ -20,12 +20,17 @@ export type Client = (path: string, init?: RequestInit) => Promise<Response>;
 
 /**
  * A fresh app on an in-memory database (or `filename`); logs requests to
- * `logger` if given.
+ * `logger` if given. `brandLogosAvailable` stands for the logo.dev keys.
  */
 export async function createTestApp({
     logger,
     filename = ":memory:",
-}: { logger?: Logger; filename?: string } = {}) {
+    brandLogosAvailable = false,
+}: {
+    logger?: Logger;
+    filename?: string;
+    brandLogosAvailable?: boolean;
+} = {}) {
     const db = openDatabase(filename);
     const config = {
         secret: "test-secret-that-is-long-enough-123",
@@ -43,7 +48,7 @@ export async function createTestApp({
     if (logger) {
         app.use("/api/*", requestLogger(logger));
     }
-    app.route("/", createApp(db, auth));
+    app.route("/", createApp(db, auth, { brandLogosAvailable }));
 
     async function request(path: string, init: RequestInit = {}) {
         const headers = new Headers(init.headers);

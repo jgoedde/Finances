@@ -12,6 +12,7 @@ import { up as categoryKinds } from "./migrations/0006-category-kinds.ts";
 import { up as categoryStylesRepeat } from "./migrations/0007-category-styles-repeat.ts";
 import { up as transactionMainExpense } from "./migrations/0008-transaction-main-expense.ts";
 import { up as defaultCategories } from "./migrations/0009-default-categories.ts";
+import { up as brandLogoSettings } from "./migrations/0010-brand-logo-settings.ts";
 
 // Append new migrations here. Never edit or reorder applied ones.
 const migrations: Record<string, Migration> = {
@@ -24,6 +25,7 @@ const migrations: Record<string, Migration> = {
     "0007-category-styles-repeat": { up: categoryStylesRepeat },
     "0008-transaction-main-expense": { up: transactionMainExpense },
     "0009-default-categories": { up: defaultCategories },
+    "0010-brand-logo-settings": { up: brandLogoSettings },
 };
 
 /**

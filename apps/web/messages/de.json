@@ -41,6 +41,8 @@
 
     "api_error_category_kind_mismatch": "Die Kategorie passt nicht zur Art der Buchung.",
     "api_error_account_not_empty": "Dein Konto enthält bereits Daten.",
+    "api_error_brand_logos_unavailable": "Für Markenlogos fehlen die logo.dev-Schlüssel auf dem Server.",
+    "api_error_brand_logos_disabled": "Markenlogos sind für diese Instanz ausgeschaltet.",
     "api_error_file_too_large": "Die Datei ist zu groß.",
     "api_error_forbidden": "Dafür fehlt Dir die Berechtigung.",
     "settings_import_invalid_file": "Die Datei ist kein gültiges Backup.",
