@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { TopAppBar } from "#/components/ui/top-app-bar.tsx";
 import { LanguageCard } from "#/features/settings/language-card.tsx";
 import { LocationCard } from "#/features/settings/location-card.tsx";
+import { BrandLogosCard } from "#/features/brands/brand-logos-card.tsx";
 import { CategoriesCard } from "#/features/settings/categories-card.tsx";
 import { ExportCard } from "#/features/settings/export-card.tsx";
 import { ImportCard } from "#/features/settings/import-card.tsx";
@@ -31,6 +32,7 @@ function RouteComponent() {
             >
                 <LanguageCard />
                 <LocationCard />
+                <BrandLogosCard />
                 <CategoriesCard />
                 <ExportCard />
                 <ImportCard />

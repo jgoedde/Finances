@@ -26,6 +26,9 @@ import { getLocale, experimentalStaticLocale } from "../runtime.js"
 /** @typedef {{}} Action_Sign_OutInputs */
 /** @typedef {{}} Action_UndoInputs */
 /** @typedef {{}} Action_UpdateInputs */
+/** @typedef {{}} Admin_Brand_Logos_DescriptionInputs */
+/** @typedef {{}} Admin_Brand_Logos_FailedInputs */
+/** @typedef {{}} Admin_Brand_Logos_TitleInputs */
 /** @typedef {{}} Admin_Default_Categories_DescriptionInputs */
 /** @typedef {{}} Admin_Default_Categories_HintInputs */
 /** @typedef {{}} Admin_Default_Categories_OpenInputs */
@@ -60,6 +63,7 @@ import { getLocale, experimentalStaticLocale } from "../runtime.js"
 /** @typedef {{}} App_NameInputs */
 /** @typedef {{}} Auth_PasswordInputs */
 /** @typedef {{}} Auth_UsernameInputs */
+/** @typedef {{}} Brand_AttributionInputs */
 /** @typedef {{}} Categories_OfflineInputs */
 /** @typedef {{}} Categories_Tab_ExpenseInputs */
 /** @typedef {{}} Categories_Tab_IncomeInputs */
@@ -238,6 +242,9 @@ import { getLocale, experimentalStaticLocale } from "../runtime.js"
 /** @typedef {{}} Search_No_Results_HintInputs */
 /** @typedef {{}} Search_OfflineInputs */
 /** @typedef {{}} Search_PlaceholderInputs */
+/** @typedef {{}} Settings_Brand_LogosInputs */
+/** @typedef {{}} Settings_Brand_Logos_DescriptionInputs */
+/** @typedef {{}} Settings_Brand_Logos_FailedInputs */
 /** @typedef {{}} Settings_Categories_DescriptionInputs */
 /** @typedef {{}} Settings_Categories_OpenInputs */
 /** @typedef {{}} Settings_Export_DescriptionInputs */
@@ -684,6 +691,48 @@ export const action_update = /** @type {((inputs?: Action_UpdateInputs, options?
 	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
 	if (locale === "de") return __de.action_update(inputs)
 	return __en.action_update(inputs)
+});
+/**
+* | output |
+* | --- |
+* | "Lets users opt in to logos from Logo.dev next to their transactions. Each user decides for themselves." |
+*
+* @param {Admin_Brand_Logos_DescriptionInputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+export const admin_brand_logos_description = /** @type {((inputs?: Admin_Brand_Logos_DescriptionInputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Admin_Brand_Logos_DescriptionInputs, { locale?: "en" | "de" }, {}>} */ ((inputs = {}, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.admin_brand_logos_description(inputs)
+	return __en.admin_brand_logos_description(inputs)
+});
+/**
+* | output |
+* | --- |
+* | "Couldn't change brand logos for the instance." |
+*
+* @param {Admin_Brand_Logos_FailedInputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+export const admin_brand_logos_failed = /** @type {((inputs?: Admin_Brand_Logos_FailedInputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Admin_Brand_Logos_FailedInputs, { locale?: "en" | "de" }, {}>} */ ((inputs = {}, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.admin_brand_logos_failed(inputs)
+	return __en.admin_brand_logos_failed(inputs)
+});
+/**
+* | output |
+* | --- |
+* | "Brand logos" |
+*
+* @param {Admin_Brand_Logos_TitleInputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+export const admin_brand_logos_title = /** @type {((inputs?: Admin_Brand_Logos_TitleInputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Admin_Brand_Logos_TitleInputs, { locale?: "en" | "de" }, {}>} */ ((inputs = {}, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.admin_brand_logos_title(inputs)
+	return __en.admin_brand_logos_title(inputs)
 });
 /**
 * | output |
@@ -1160,6 +1209,20 @@ export const auth_username = /** @type {((inputs?: Auth_UsernameInputs, options?
 	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
 	if (locale === "de") return __de.auth_username(inputs)
 	return __en.auth_username(inputs)
+});
+/**
+* | output |
+* | --- |
+* | "Logos provided by Logo.dev" |
+*
+* @param {Brand_AttributionInputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+export const brand_attribution = /** @type {((inputs?: Brand_AttributionInputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Brand_AttributionInputs, { locale?: "en" | "de" }, {}>} */ ((inputs = {}, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.brand_attribution(inputs)
+	return __en.brand_attribution(inputs)
 });
 /**
 * | output |
@@ -3655,6 +3718,48 @@ export const search_placeholder = /** @type {((inputs?: Search_PlaceholderInputs
 	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
 	if (locale === "de") return __de.search_placeholder(inputs)
 	return __en.search_placeholder(inputs)
+});
+/**
+* | output |
+* | --- |
+* | "Brand logos" |
+*
+* @param {Settings_Brand_LogosInputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+export const settings_brand_logos = /** @type {((inputs?: Settings_Brand_LogosInputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Settings_Brand_LogosInputs, { locale?: "en" | "de" }, {}>} */ ((inputs = {}, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.settings_brand_logos(inputs)
+	return __en.settings_brand_logos(inputs)
+});
+/**
+* | output |
+* | --- |
+* | "Shows the logo of the shop or brand next to a transaction. To find it, the server sends the names of where you spend or get money to Logo.dev, never amounts ..." |
+*
+* @param {Settings_Brand_Logos_DescriptionInputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+export const settings_brand_logos_description = /** @type {((inputs?: Settings_Brand_Logos_DescriptionInputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Settings_Brand_Logos_DescriptionInputs, { locale?: "en" | "de" }, {}>} */ ((inputs = {}, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.settings_brand_logos_description(inputs)
+	return __en.settings_brand_logos_description(inputs)
+});
+/**
+* | output |
+* | --- |
+* | "Couldn't change the brand logo setting." |
+*
+* @param {Settings_Brand_Logos_FailedInputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+export const settings_brand_logos_failed = /** @type {((inputs?: Settings_Brand_Logos_FailedInputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Settings_Brand_Logos_FailedInputs, { locale?: "en" | "de" }, {}>} */ ((inputs = {}, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.settings_brand_logos_failed(inputs)
+	return __en.settings_brand_logos_failed(inputs)
 });
 /**
 * | output |

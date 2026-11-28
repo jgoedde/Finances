@@ -170,6 +170,27 @@ export const action_update: ((inputs?: Action_UpdateInputs, options?: { locale?:
 /**
 * | output |
 * | --- |
+* | "Lets users opt in to logos from Logo.dev next to their transactions. Each user decides for themselves." |
+*
+*/
+export const admin_brand_logos_description: ((inputs?: Admin_Brand_Logos_DescriptionInputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Admin_Brand_Logos_DescriptionInputs, { locale?: "en" | "de" }, {}>;
+/**
+* | output |
+* | --- |
+* | "Couldn't change brand logos for the instance." |
+*
+*/
+export const admin_brand_logos_failed: ((inputs?: Admin_Brand_Logos_FailedInputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Admin_Brand_Logos_FailedInputs, { locale?: "en" | "de" }, {}>;
+/**
+* | output |
+* | --- |
+* | "Brand logos" |
+*
+*/
+export const admin_brand_logos_title: ((inputs?: Admin_Brand_Logos_TitleInputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Admin_Brand_Logos_TitleInputs, { locale?: "en" | "de" }, {}>;
+/**
+* | output |
+* | --- |
 * | "Choose the categories every new user starts with." |
 *
 */
@@ -405,6 +426,13 @@ export const auth_password: ((inputs?: Auth_PasswordInputs, options?: { locale?:
 *
 */
 export const auth_username: ((inputs?: Auth_UsernameInputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Auth_UsernameInputs, { locale?: "en" | "de" }, {}>;
+/**
+* | output |
+* | --- |
+* | "Logos provided by Logo.dev" |
+*
+*/
+export const brand_attribution: ((inputs?: Brand_AttributionInputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Brand_AttributionInputs, { locale?: "en" | "de" }, {}>;
 /**
 * | output |
 * | --- |
@@ -1657,6 +1685,27 @@ export const search_placeholder: ((inputs?: Search_PlaceholderInputs, options?: 
 /**
 * | output |
 * | --- |
+* | "Brand logos" |
+*
+*/
+export const settings_brand_logos: ((inputs?: Settings_Brand_LogosInputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Settings_Brand_LogosInputs, { locale?: "en" | "de" }, {}>;
+/**
+* | output |
+* | --- |
+* | "Shows the logo of the shop or brand next to a transaction. To find it, the server sends the names of where you spend or get money to Logo.dev, never amounts ..." |
+*
+*/
+export const settings_brand_logos_description: ((inputs?: Settings_Brand_Logos_DescriptionInputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Settings_Brand_Logos_DescriptionInputs, { locale?: "en" | "de" }, {}>;
+/**
+* | output |
+* | --- |
+* | "Couldn't change the brand logo setting." |
+*
+*/
+export const settings_brand_logos_failed: ((inputs?: Settings_Brand_Logos_FailedInputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Settings_Brand_Logos_FailedInputs, { locale?: "en" | "de" }, {}>;
+/**
+* | output |
+* | --- |
 * | "Create categories, rename them or change their color and icon." |
 *
 */
@@ -2446,6 +2495,9 @@ export type Action_Sign_InInputs = {};
 export type Action_Sign_OutInputs = {};
 export type Action_UndoInputs = {};
 export type Action_UpdateInputs = {};
+export type Admin_Brand_Logos_DescriptionInputs = {};
+export type Admin_Brand_Logos_FailedInputs = {};
+export type Admin_Brand_Logos_TitleInputs = {};
 export type Admin_Default_Categories_DescriptionInputs = {};
 export type Admin_Default_Categories_HintInputs = {};
 export type Admin_Default_Categories_OpenInputs = {};
@@ -2480,6 +2532,7 @@ export type Api_Error_Username_TakenInputs = {};
 export type App_NameInputs = {};
 export type Auth_PasswordInputs = {};
 export type Auth_UsernameInputs = {};
+export type Brand_AttributionInputs = {};
 export type Categories_OfflineInputs = {};
 export type Categories_Tab_ExpenseInputs = {};
 export type Categories_Tab_IncomeInputs = {};
@@ -2658,6 +2711,9 @@ export type Search_No_ResultsInputs = {};
 export type Search_No_Results_HintInputs = {};
 export type Search_OfflineInputs = {};
 export type Search_PlaceholderInputs = {};
+export type Settings_Brand_LogosInputs = {};
+export type Settings_Brand_Logos_DescriptionInputs = {};
+export type Settings_Brand_Logos_FailedInputs = {};
 export type Settings_Categories_DescriptionInputs = {};
 export type Settings_Categories_OpenInputs = {};
 export type Settings_Export_DescriptionInputs = {};
