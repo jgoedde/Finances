@@ -214,7 +214,7 @@ export const dataImportSchema = z
         }
     })
     .refine(hasOneFallbackPerKind, {
-        message: "Needs exactly one fallback category of each kind",
+        error: "Needs exactly one fallback category of each kind",
         path: ["categories"],
     });
 
