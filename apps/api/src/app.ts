@@ -22,14 +22,22 @@ import { type AppEnv, requireAdmin, requireUser } from "./http/session.ts";
  * The API under `/api`. The routers the web client calls are mounted in
  * chained expressions so {@link AppType} keeps their routes: a `.route(...)`
  * or `.get(...)` outside a chain is invisible to the client. Brand logos
- * need a `provider` and the `logoDir` that caches its answers.
+ * need a `provider`, the `logoDir` that caches its answers and the
+ * `publishableKey` the browser loads candidate logos with.
  */
 export function createApp(
     db: DB,
     auth: Auth,
-    brands: { provider: BrandProvider; logoDir: string } | null = null,
+    brands: {
+        provider: BrandProvider;
+        logoDir: string;
+        publishableKey: string;
+    } | null = null,
 ) {
-    const brandCache = brands && createBrandCache(brands);
+    const brandCache = brands && {
+        ...createBrandCache(brands),
+        publishableKey: brands.publishableKey,
+    };
     const app = new Hono<AppEnv>().basePath("/api");
 
     // Replaces Hono's default handler, which writes to `console.error`; the

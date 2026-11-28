@@ -24,10 +24,12 @@ const { db, databasePath, auth } = await bootstrap();
 // Brand logos are available only with both logo.dev keys (ADR 0010); they
 // are cached next to the database unless LOGO_DIR says otherwise.
 const logoDevSecretKey = process.env.LOGO_DEV_SECRET_KEY;
+const logoDevPublishableKey = process.env.LOGO_DEV_PUBLISHABLE_KEY;
 const brands =
-    logoDevSecretKey && process.env.LOGO_DEV_PUBLISHABLE_KEY
+    logoDevSecretKey && logoDevPublishableKey
         ? {
               provider: createLogoDevProvider({ secretKey: logoDevSecretKey }),
+              publishableKey: logoDevPublishableKey,
               logoDir:
                   process.env.LOGO_DIR || join(dirname(databasePath), "logos"),
           }

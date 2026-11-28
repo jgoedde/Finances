@@ -1,0 +1,123 @@
+import {
+    type BrandCandidate,
+    type BrandMatch,
+    counterpartyKey,
+} from "@finances/shared";
+import type { DB } from "#/db/database.ts";
+import type { BrandMatchesTable } from "#/db/schema.ts";
+import type { BrandCandidate as ProviderCandidate } from "#/features/brands/brand-provider.ts";
+
+/**
+ * Candidate logos are shown at up to 112 px; `retina` doubles that.
+ */
+const CANDIDATE_LOGO_SIZE = 112;
+
+/**
+ * The candidate that certainly is the counterparty's brand: the only one
+ * whose normalized name equals the counterparty's. `null` when none or
+ * several do.
+ */
+export function certainCandidate(
+    counterparty: string,
+    candidates: ProviderCandidate[],
+): ProviderCandidate | null {
+    const key = counterpartyKey(counterparty);
+    const exact = candidates.filter((it) => counterpartyKey(it.name) === key);
+    return exact.length === 1 ? exact[0]! : null;
+}
+
+/**
+ * The candidates with logo URLs on logo.dev's CDN, which the browser loads
+ * with the publishable key.
+ */
+export function withLogoUrls(
+    candidates: ProviderCandidate[],
+    publishableKey: string,
+): BrandCandidate[] {
+    return candidates.map(({ name, domain }) => {
+        const url = new URL(`https://img.logo.dev/${domain}`);
+        url.searchParams.set("token", publishableKey);
+        url.searchParams.set("size", String(CANDIDATE_LOGO_SIZE));
+        url.searchParams.set("retina", "true");
+        url.searchParams.set("format", "webp");
+        url.searchParams.set("fallback", "404");
+        return { name, domain, logoUrl: url.href };
+    });
+}
+
+function toBrandMatch(
+    row: Pick<
+        BrandMatchesTable,
+        "counterparty_key" | "brand_domain" | "brand_name"
+    >,
+): BrandMatch {
+    return {
+        counterpartyKey: row.counterparty_key,
+        brand:
+            row.brand_domain !== null && row.brand_name !== null
+                ? { name: row.brand_name, domain: row.brand_domain }
+                : null,
+    };
+}
+
+const MATCH_COLUMNS = [
+    "counterparty_key",
+    "brand_domain",
+    "brand_name",
+] as const;
+
+export async function listMatches(db: DB, userId: string) {
+    const rows = await db
+        .selectFrom("brand_matches")
+        .select(MATCH_COLUMNS)
+        .where("user_id", "=", userId)
+        .orderBy("counterparty_key")
+        .execute();
+    return rows.map(toBrandMatch);
+}
+
+/**
+ * The user's match for a counterparty, or `null` if they have none yet.
+ */
+export async function findMatch(
+    db: DB,
+    userId: string,
+    counterparty: string,
+): Promise<BrandMatch | null> {
+    const row = await db
+        .selectFrom("brand_matches")
+        .select(MATCH_COLUMNS)
+        .where("user_id", "=", userId)
+        .where("counterparty_key", "=", counterpartyKey(counterparty))
+        .executeTakeFirst();
+    return row ? toBrandMatch(row) : null;
+}
+
+/**
+ * Records (or replaces) the user's match for a counterparty; `brand: null`
+ * is "no brand".
+ */
+export async function saveMatch(
+    db: DB,
+    userId: string,
+    counterparty: string,
+    brand: ProviderCandidate | null,
+): Promise<BrandMatch> {
+    const columns = {
+        brand_domain: brand?.domain ?? null,
+        brand_name: brand?.name ?? null,
+    };
+    const row = await db
+        .insertInto("brand_matches")
+        .values({
+            user_id: userId,
+            counterparty_key: counterpartyKey(counterparty),
+            ...columns,
+        })
+        .onConflict((oc) =>
+            oc.columns(["user_id", "counterparty_key"]).doUpdateSet(columns),
+        )
+        .returning(MATCH_COLUMNS)
+        .executeTakeFirstOrThrow();
+    return toBrandMatch(row);
+}

@@ -59,6 +59,7 @@ export async function createTestApp({
     const brands = brandProvider
         ? {
               provider: brandProvider,
+              publishableKey: "pk_test",
               logoDir: logoDir ?? (await mkdtemp(join(tmpdir(), "logos-"))),
           }
         : null;

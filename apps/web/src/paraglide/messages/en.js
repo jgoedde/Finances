@@ -39,6 +39,7 @@
 /** @typedef {{}} Api_Error_Account_Not_EmptyInputs */
 /** @typedef {{}} Api_Error_Brand_Logos_DisabledInputs */
 /** @typedef {{}} Api_Error_Brand_Logos_UnavailableInputs */
+/** @typedef {{}} Api_Error_Brand_Lookup_UnavailableInputs */
 /** @typedef {{}} Api_Error_Category_In_UseInputs */
 /** @typedef {{}} Api_Error_Category_Kind_MismatchInputs */
 /** @typedef {{}} Api_Error_Category_Name_TakenInputs */
@@ -52,6 +53,7 @@
 /** @typedef {{}} Api_Error_Not_FoundInputs */
 /** @typedef {{}} Api_Error_Price_Change_Out_Of_RangeInputs */
 /** @typedef {{}} Api_Error_UnauthorizedInputs */
+/** @typedef {{}} Api_Error_Unknown_BrandInputs */
 /** @typedef {{}} Api_Error_Unknown_CategoryInputs */
 /** @typedef {{}} Api_Error_Unknown_UserInputs */
 /** @typedef {{}} Api_Error_Username_RequiredInputs */
@@ -509,6 +511,10 @@ export const api_error_brand_logos_unavailable = /** @type {(inputs: Api_Error_B
 	return /** @type {LocalizedString} */ (`Brand logos need the logo.dev keys on the server.`)
 };
 
+export const api_error_brand_lookup_unavailable = /** @type {(inputs: Api_Error_Brand_Lookup_UnavailableInputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Logo.dev can't be reached right now. Try again later.`)
+};
+
 export const api_error_category_in_use = /** @type {(inputs: Api_Error_Category_In_UseInputs) => LocalizedString} */ () => {
 	return /** @type {LocalizedString} */ (`The category has transactions. Choose where they move.`)
 };
@@ -559,6 +565,10 @@ export const api_error_price_change_out_of_range = /** @type {(inputs: Api_Error
 
 export const api_error_unauthorized = /** @type {(inputs: Api_Error_UnauthorizedInputs) => LocalizedString} */ () => {
 	return /** @type {LocalizedString} */ (`Please sign in again.`)
+};
+
+export const api_error_unknown_brand = /** @type {(inputs: Api_Error_Unknown_BrandInputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`That brand isn't one of the matches for this name.`)
 };
 
 export const api_error_unknown_category = /** @type {(inputs: Api_Error_Unknown_CategoryInputs) => LocalizedString} */ () => {
