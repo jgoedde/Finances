@@ -7,6 +7,7 @@ import { setUserBrandLogos } from "#/features/brands/set-user-brand-logos.ts";
 import { lookUpBrand } from "#/features/brands/look-up-brand.ts";
 import { listBrandMatches } from "#/features/brands/list-brand-matches.ts";
 import { setBrandMatch } from "#/features/brands/set-brand-match.ts";
+import { getBrandLogo } from "#/features/brands/get-brand-logo.ts";
 
 /**
  * Signed-in: the user's brand logos.
@@ -16,7 +17,8 @@ export const brandRoutes = new Hono<AppEnv>()
     .put("/settings", ...setUserBrandLogos)
     .post("/lookup", ...lookUpBrand)
     .get("/matches", ...listBrandMatches)
-    .put("/matches", ...setBrandMatch);
+    .put("/matches", ...setBrandMatch)
+    .get("/logos/:domain", ...getBrandLogo);
 
 /**
  * Admin-only: the instance switch for brand logos.

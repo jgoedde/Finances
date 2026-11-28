@@ -95,6 +95,23 @@ async function findMatch(
 }
 
 /**
+ * Whether the user matched any counterparty to the brand with `domain`.
+ */
+export async function hasMatchedBrand(
+    db: DB,
+    userId: string,
+    domain: string,
+): Promise<boolean> {
+    const row = await db
+        .selectFrom("brand_matches")
+        .select("counterparty_key")
+        .where("user_id", "=", userId)
+        .where("brand_domain", "=", domain)
+        .executeTakeFirst();
+    return row !== undefined;
+}
+
+/**
  * Records (or replaces) the user's match for a counterparty; `brand: null`
  * is "no brand".
  */

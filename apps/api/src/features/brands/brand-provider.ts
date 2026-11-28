@@ -11,7 +11,7 @@ export interface BrandCandidate {
  * A brand's logo image, 256 px.
  */
 export interface Logo {
-    bytes: Uint8Array;
+    bytes: Uint8Array<ArrayBuffer>;
     contentType: string;
 }
 
