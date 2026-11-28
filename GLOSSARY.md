@@ -68,6 +68,10 @@ _Avoid_: Default category, uncategorized, misc
 Who a transaction is with: where the money went for an expense, where it came from for an income, such as a supermarket or an employer. The same counterparty may appear under several categories.
 _Avoid_: Vendor, merchant, payee, name
 
+**Brand**:
+A well-known company or chain of shops with a logo, such as a supermarket chain. A counterparty may be matched to a brand, or to none, such as a friend.
+_Avoid_: Merchant, company, organisation
+
 **Exceptional transaction**:
 A one-off, unusually large transaction, such as buying a car. Left out of insights about typical spending so it doesn't distort them, but still counted in how much was spent.
 _Avoid_: Outlier, special purchase
