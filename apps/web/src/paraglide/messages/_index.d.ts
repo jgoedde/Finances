@@ -436,6 +436,13 @@ export const brand_attribution: ((inputs?: Brand_AttributionInputs, options?: { 
 /**
 * | output |
 * | --- |
+* | "Change the logo for “{counterparty}”" |
+*
+*/
+export const brand_change: ((inputs: Brand_ChangeInputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Brand_ChangeInputs, { locale?: "en" | "de" }, {}>;
+/**
+* | output |
+* | --- |
 * | "Applies to every transaction with “{counterparty}”. You can change it with the logo in the transaction." |
 *
 */
@@ -2575,6 +2582,7 @@ export type App_NameInputs = {};
 export type Auth_PasswordInputs = {};
 export type Auth_UsernameInputs = {};
 export type Brand_AttributionInputs = {};
+export type Brand_ChangeInputs = { counterparty: NonNullable<unknown> };
 export type Brand_Dialog_DescriptionInputs = { counterparty: NonNullable<unknown> };
 export type Brand_Dialog_TitleInputs = { counterparty: NonNullable<unknown> };
 export type Brand_LaterInputs = {};

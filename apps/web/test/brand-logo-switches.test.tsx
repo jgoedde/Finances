@@ -82,6 +82,27 @@ describe("BrandLogosCard", () => {
         );
     });
 
+    it("refreshes the matches the opt-in backfills", async () => {
+        fakeServer(status);
+        const queryClient = createQueryClient(() => undefined);
+        queryClient.setQueryData(["brand-matches"], []);
+        render(
+            <QueryClientProvider client={queryClient}>
+                <BrandLogosCard />
+            </QueryClientProvider>,
+        );
+
+        fireEvent.click(
+            await screen.findByRole("switch", { name: "Markenlogos" }),
+        );
+
+        await waitFor(() =>
+            expect(
+                queryClient.getQueryState(["brand-matches"])?.isInvalidated,
+            ).toBe(true),
+        );
+    });
+
     it("switches back when the server refuses the opt-in", async () => {
         let refuse: (response: Response) => void = () => undefined;
         fakeServer(

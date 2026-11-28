@@ -4,6 +4,7 @@ import {
     useQuery,
     useQueryClient,
 } from "@tanstack/react-query";
+import type { BrandLogosStatus } from "@finances/shared";
 import { toast } from "sonner";
 import { api, unwrap } from "#/api/api-client.ts";
 import { apiErrorCode, apiErrorMessage } from "#/api/api-errors.ts";
@@ -13,10 +14,35 @@ import { m } from "#/paraglide/messages.js";
 // nothing is queued. They show the new state right away and roll back when
 // the server refuses.
 
-const brandStatusQuery = queryOptions({
+export const brandStatusQuery = queryOptions({
     queryKey: ["brand-status"],
     queryFn: () => unwrap(api.brands.status.$get()),
 });
+
+/**
+ * Whether logos show (and lookups run) for the user: all three switches on.
+ */
+export function brandLogosOn(
+    status: BrandLogosStatus | null | undefined,
+): boolean {
+    return (
+        status != null &&
+        status.available &&
+        status.instanceEnabled &&
+        status.userEnabled
+    );
+}
+
+/**
+ * Key of the user's brand matches (`brandMatchesQuery` in `brand-logos.ts`).
+ */
+export const BRAND_MATCHES_KEY = ["brand-matches"];
+
+/**
+ * Opting in backfills the matches in the background, so they are fetched
+ * once more after this long.
+ */
+const BACKFILL_REFETCH_MS = 10_000;
 
 /**
  * Which brand logo switches apply to the signed-in user; `null` while
@@ -51,7 +77,22 @@ export function useSetUserBrandLogos() {
                     m.settings_brand_logos_failed(),
             );
         },
-        onSettled: () => queryClient.invalidateQueries({ queryKey }),
+        onSuccess: (_result, enabled) => {
+            if (enabled) {
+                setTimeout(
+                    () =>
+                        void queryClient.invalidateQueries({
+                            queryKey: BRAND_MATCHES_KEY,
+                        }),
+                    BACKFILL_REFETCH_MS,
+                );
+            }
+        },
+        onSettled: () =>
+            Promise.all([
+                queryClient.invalidateQueries({ queryKey }),
+                queryClient.invalidateQueries({ queryKey: BRAND_MATCHES_KEY }),
+            ]),
     });
 }
 
@@ -101,8 +142,6 @@ export function useSetInstanceBrandLogos() {
             ]),
     });
 }
-
-const BRAND_MATCHES_KEY = ["brand-matches"];
 
 /**
  * Records the user's brand for a counterparty (a candidate's domain, or

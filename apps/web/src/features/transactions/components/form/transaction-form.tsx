@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { DeleteButton } from "#/components/delete-button.tsx";
 import { TopAppBar } from "#/components/ui/top-app-bar.tsx";
 import { CategoryChips } from "#/features/transactions/components/form/category-chips.tsx";
@@ -26,6 +27,12 @@ interface TransactionFormProps {
      */
     canSplit?: boolean;
     relation?: TransactionFormRelation;
+
+    /**
+     * Shown in the app bar before the delete action (the saved transaction's
+     * logo in the detail).
+     */
+    avatar?: ReactNode;
 }
 
 /**
@@ -39,6 +46,7 @@ export function TransactionForm({
     title,
     canSplit = false,
     relation,
+    avatar,
 }: TransactionFormProps) {
     const {
         amountInputRef,
@@ -72,12 +80,17 @@ export function TransactionForm({
             <TopAppBar
                 title={title}
                 actions={
-                    typeof onDelete === "function" && (
-                        <DeleteButton
-                            title={m.transaction_delete_title()}
-                            description={m.transaction_delete_description()}
-                            onDelete={onDelete}
-                        />
+                    (avatar != null || typeof onDelete === "function") && (
+                        <>
+                            {avatar}
+                            {typeof onDelete === "function" && (
+                                <DeleteButton
+                                    title={m.transaction_delete_title()}
+                                    description={m.transaction_delete_description()}
+                                    onDelete={onDelete}
+                                />
+                            )}
+                        </>
                     )
                 }
             />

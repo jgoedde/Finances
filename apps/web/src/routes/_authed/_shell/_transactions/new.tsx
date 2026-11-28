@@ -8,6 +8,7 @@ import { useSaveTransaction } from "#/features/transactions/transaction-mutation
 import { syncLaterHint } from "#/features/sync/connectivity.ts";
 import { useCurrentLocation } from "#/features/transactions/device-location.ts";
 import { useOfferFixedCostSuggestion } from "#/features/fixed-costs/fixed-cost-suggestion.ts";
+import { useAskForBrand } from "#/features/brands/brand-ask.ts";
 import { m } from "#/paraglide/messages.js";
 
 const prefilledSchema = z.object({
@@ -32,6 +33,7 @@ function RouteComponent() {
     const saveTransaction = useSaveTransaction();
     const deviceLocation = useCurrentLocation();
     const offerFixedCostSuggestion = useOfferFixedCostSuggestion();
+    const askForBrand = useAskForBrand();
 
     const onTransactionFormSubmit = (data: TransactionFormSubmitData) => {
         // Saved locally right away; sent now or once back online. A split
@@ -70,8 +72,11 @@ function RouteComponent() {
         toast.success(
             `${savedMessage(data, 1 + data.parts.length)}${syncLaterHint()}`,
         );
-        // Split parts are other purchases; only the main one can recur.
-        offerFixedCostSuggestion(main);
+        // Split parts are other purchases; only the main one can recur. The
+        // suggestion waits for the brand dialog, if one opens.
+        void askForBrand(main.counterparty).then(() =>
+            offerFixedCostSuggestion(main),
+        );
     };
 
     return (

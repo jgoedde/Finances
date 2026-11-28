@@ -62,6 +62,7 @@
 /** @typedef {{}} Auth_PasswordInputs */
 /** @typedef {{}} Auth_UsernameInputs */
 /** @typedef {{}} Brand_AttributionInputs */
+/** @typedef {{ counterparty: NonNullable<unknown> }} Brand_ChangeInputs */
 /** @typedef {{ counterparty: NonNullable<unknown> }} Brand_Dialog_DescriptionInputs */
 /** @typedef {{ counterparty: NonNullable<unknown> }} Brand_Dialog_TitleInputs */
 /** @typedef {{}} Brand_LaterInputs */
@@ -607,6 +608,10 @@ export const auth_username = /** @type {(inputs: Auth_UsernameInputs) => Localiz
 
 export const brand_attribution = /** @type {(inputs: Brand_AttributionInputs) => LocalizedString} */ () => {
 	return /** @type {LocalizedString} */ (`Logos provided by Logo.dev`)
+};
+
+export const brand_change = /** @type {(inputs: Brand_ChangeInputs) => LocalizedString} */ (i) => {
+	return /** @type {LocalizedString} */ (`Change the logo for “${i?.counterparty}”`)
 };
 
 export const brand_dialog_description = /** @type {(inputs: Brand_Dialog_DescriptionInputs) => LocalizedString} */ (i) => {
