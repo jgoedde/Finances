@@ -121,6 +121,20 @@ describe("BrandDialog", () => {
         expect(fetch).not.toHaveBeenCalled();
     });
 
+    it("records nothing when dismissed with a click outside", async () => {
+        const fetch = fakeServer();
+        const choice = openDialog([rewe]);
+
+        // Radix listens for outside presses only after a tick.
+        await act(() => new Promise((resolve) => setTimeout(resolve, 0)));
+        const overlay = document.querySelector('[data-slot="dialog-overlay"]')!;
+        fireEvent.pointerDown(overlay);
+        fireEvent.click(overlay);
+
+        await expect(choice).resolves.toEqual({ kind: "later" });
+        expect(fetch).not.toHaveBeenCalled();
+    });
+
     it("offers no more matches with up to three candidates", () => {
         fakeServer();
         void openDialog([rewe, reweGroup, reweDigital]);
