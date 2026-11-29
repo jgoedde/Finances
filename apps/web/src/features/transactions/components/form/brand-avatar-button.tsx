@@ -1,9 +1,6 @@
 import type { Category } from "@finances/shared";
 import { useChangeBrand } from "#/features/brands/brand-ask.ts";
-import {
-    brandLogosOn,
-    useBrandLogosStatus,
-} from "#/features/brands/brand-queries.ts";
+import { useBrandLogosOn } from "#/features/brands/brand-queries.ts";
 import { useIsOnline } from "#/features/sync/connectivity.ts";
 import { TransactionAvatar } from "#/features/transactions/components/list/transaction-avatar.tsx";
 import { m } from "#/paraglide/messages.js";
@@ -22,7 +19,7 @@ export function BrandAvatarButton({
     counterparty,
     category,
 }: BrandAvatarButtonProps) {
-    const enabled = brandLogosOn(useBrandLogosStatus());
+    const enabled = useBrandLogosOn();
     const isOnline = useIsOnline();
     const changeBrand = useChangeBrand();
 

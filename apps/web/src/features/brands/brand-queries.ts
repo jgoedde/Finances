@@ -4,10 +4,15 @@ import {
     useQuery,
     useQueryClient,
 } from "@tanstack/react-query";
-import type { BrandLogosStatus } from "@finances/shared";
+import {
+    type BrandLogosStatus,
+    type BrandMatch,
+    counterpartyKey,
+} from "@finances/shared";
 import { toast } from "sonner";
 import { api, unwrap } from "#/api/api-client.ts";
 import { apiErrorCode, apiErrorMessage } from "#/api/api-errors.ts";
+import { logoPath, warmLogoCache } from "#/features/brands/brand-logos.ts";
 import { m } from "#/paraglide/messages.js";
 
 // The brand logo switches (ADR 0010: keys, instance, user) are online-only:
@@ -33,10 +38,16 @@ export function brandLogosOn(
     );
 }
 
-/**
- * Key of the user's brand matches (`brandMatchesQuery` in `brand-logos.ts`).
- */
-export const BRAND_MATCHES_KEY = ["brand-matches"];
+const BRAND_MATCHES_KEY = ["brand-matches"];
+
+export const brandMatchesQuery = queryOptions({
+    queryKey: BRAND_MATCHES_KEY,
+    queryFn: async () => {
+        const matches = await unwrap(api.brands.matches.$get());
+        void warmLogoCache(matches);
+        return matches;
+    },
+});
 
 /**
  * Opting in backfills the matches in the background, so they are fetched
@@ -50,6 +61,38 @@ const BACKFILL_REFETCH_MS = 10_000;
  */
 export function useBrandLogosStatus() {
     return useQuery(brandStatusQuery).data ?? null;
+}
+
+/**
+ * Whether logos show (and lookups run) for the user; `false` while loading.
+ */
+export function useBrandLogosOn() {
+    return brandLogosOn(useBrandLogosStatus());
+}
+
+function byCounterpartyKey(matches: BrandMatch[]) {
+    return new Map(matches.map((match) => [match.counterpartyKey, match]));
+}
+
+/**
+ * The logo of the counterparty's matched brand; `null` while loading, without
+ * a match, for "no brand" and while brand logos are off for the user.
+ */
+export function useBrandLogo(
+    counterparty: string,
+): { name: string; src: string } | null {
+    const enabled = useBrandLogosOn();
+    const matches = useQuery({
+        ...brandMatchesQuery,
+        enabled,
+        select: byCounterpartyKey,
+    }).data;
+    const brand = matches?.get(counterpartyKey(counterparty))?.brand;
+
+    if (!enabled || brand == null) {
+        return null;
+    }
+    return { name: brand.name, src: logoPath(brand.domain) };
 }
 
 /**

@@ -3,9 +3,9 @@ import { counterpartyKey } from "@finances/shared";
 import { toast } from "sonner";
 import { apiErrorCode, apiErrorMessage } from "#/api/api-errors.ts";
 import { chooseBrand } from "#/features/brands/brand-dialog.tsx";
-import { brandMatchesQuery } from "#/features/brands/brand-logos.ts";
 import {
     brandLogosOn,
+    brandMatchesQuery,
     brandStatusQuery,
     useLookUpBrand,
 } from "#/features/brands/brand-queries.ts";
