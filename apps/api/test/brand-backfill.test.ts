@@ -1,5 +1,9 @@
 import { describe, expect, it } from "vitest";
-import type { BrandMatch, ListedBrandMatch } from "@finances/shared";
+import type {
+    BrandLogosStatus,
+    BrandMatch,
+    ListedBrandMatch,
+} from "@finances/shared";
 import type {
     ProviderBrand,
     BrandProvider,
@@ -167,6 +171,40 @@ describe("brand backfill on opt-in", () => {
 
         // Only the lookups already started before the opt-out went out.
         expect(provider.calls.search.length).toBeLessThan(10);
+    });
+
+    it("reports in the status while it runs", async () => {
+        const { app, provider, alice } = await setUp({ aldi: [ALDI] });
+        const bob = (await app.signUp("bob")).client;
+        const release = holdSearches(provider);
+        await addTransactions(alice, ["Aldi"]);
+        const backfillRunning = async (client: Client) =>
+            (await json<BrandLogosStatus>(client("/api/brands/status")))
+                .backfillRunning;
+
+        expect(await backfillRunning(alice)).toBe(false);
+        const optIn = await json<BrandLogosStatus>(setUserSwitch(alice, true));
+
+        expect(optIn.backfillRunning).toBe(true);
+        expect(await backfillRunning(alice)).toBe(true);
+        expect(await backfillRunning(bob)).toBe(false);
+        release();
+        await app.backgroundTasks();
+        expect(await backfillRunning(alice)).toBe(false);
+    });
+
+    it("reports no backfill after a failed one", async () => {
+        const { app, provider, alice } = await setUp({ aldi: [ALDI] });
+        provider.search = () => Promise.reject(new Error("boom"));
+        await addTransactions(alice, ["Aldi"]);
+
+        await setUserSwitch(alice, true);
+        await app.backgroundTasks().catch(() => undefined);
+
+        const status = await json<BrandLogosStatus>(
+            alice("/api/brands/status"),
+        );
+        expect(status.backfillRunning).toBe(false);
     });
 
     it("doesn't run for another user's counterparties", async () => {

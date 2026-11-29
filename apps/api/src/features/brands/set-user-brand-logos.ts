@@ -6,7 +6,7 @@ import {
     brandLogosStatus,
     saveUserSwitch,
 } from "#/features/brands/brand-logos.ts";
-import { backfillMatches } from "#/features/brands/brand-backfill.ts";
+import { startBackfill } from "#/features/brands/brand-backfill.ts";
 
 /**
  * Opts the signed-in user in or out of brand logos. Opting in needs the
@@ -25,10 +25,8 @@ export const setUserBrandLogos = factory.createHandlers(
         }
         await saveUserSwitch(db, userId, enabled);
         if (brands && enabled && !before.userEnabled) {
-            runInBackground("Brand backfill", () =>
-                backfillMatches(db, brands, userId),
-            );
+            startBackfill(db, brands, userId, runInBackground);
         }
-        return c.json({ ...before, userEnabled: enabled });
+        return c.json(await brandLogosStatus(db, brands, userId));
     },
 );

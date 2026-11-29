@@ -40,6 +40,7 @@ describe("brand logos availability", () => {
             available: false,
             instanceEnabled: false,
             userEnabled: false,
+            backfillRunning: false,
         });
     });
 
@@ -94,7 +95,7 @@ describe("brand logos availability", () => {
         await setInstanceSwitch(admin, true);
 
         const optedIn = await setUserSwitch(alice, true);
-        expect(await optedIn.json()).toEqual({
+        expect(await optedIn.json()).toMatchObject({
             available: true,
             instanceEnabled: true,
             userEnabled: true,
@@ -128,6 +129,7 @@ describe("brand logos availability", () => {
             available: true,
             instanceEnabled: false,
             userEnabled: true,
+            backfillRunning: false,
         });
 
         // Opting out always works.
@@ -155,6 +157,7 @@ describe("brand logos availability", () => {
                 available: false,
                 instanceEnabled: false,
                 userEnabled: true,
+                backfillRunning: false,
             });
             expect(
                 await json<InstanceBrandLogos>(

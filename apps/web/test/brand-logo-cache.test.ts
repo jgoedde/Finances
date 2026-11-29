@@ -62,7 +62,7 @@ describe("logo cache warming", () => {
         serviceWorker(["/api/brands/logos/rewe.de"]);
         const fetch = fakeServer();
 
-        await createQueryClient(() => undefined).fetchQuery(brandMatchesQuery);
+        await createQueryClient(() => undefined).query(brandMatchesQuery);
 
         await vi.waitFor(() =>
             expect(fetch).toHaveBeenCalledWith(

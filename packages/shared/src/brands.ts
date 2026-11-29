@@ -20,6 +20,12 @@ export interface BrandLogosStatus {
      * The user opted in (kept while the instance is off).
      */
     userEnabled: boolean;
+
+    /**
+     * The backfill started by the user's opt-in is still looking up their
+     * counterparties, so more matches are on the way.
+     */
+    backfillRunning: boolean;
 }
 
 /**

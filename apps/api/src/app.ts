@@ -41,6 +41,7 @@ export function createApp(
     const brandLogos = brands && {
         cache: createBrandCache(brands),
         publishableKey: brands.publishableKey,
+        runningBackfills: new Set<string>(),
     };
     const app = new Hono<AppEnv>().basePath("/api");
 

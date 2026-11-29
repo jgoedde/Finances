@@ -19,9 +19,34 @@ import { m } from "#/paraglide/messages.js";
 // nothing is queued. They show the new state right away and roll back when
 // the server refuses.
 
+const BRAND_STATUS_KEY = ["brand-status"];
+
+const BRAND_MATCHES_KEY = ["brand-matches"];
+
+/**
+ * How often the status (and with it the matches) is fetched while the
+ * backfill started by the user's opt-in runs.
+ */
+const BACKFILL_POLL_MS = 15_000;
+
+/**
+ * Polled while the backfill runs; each poll then refetches the matches, and
+ * so does the one that sees it ended (its last matches).
+ */
 export const brandStatusQuery = queryOptions({
-    queryKey: ["brand-status"],
-    queryFn: () => unwrap(api.brands.status.$get()),
+    queryKey: BRAND_STATUS_KEY,
+    queryFn: async ({ client }) => {
+        const wasRunning =
+            client.getQueryData<BrandLogosStatus>(BRAND_STATUS_KEY)
+                ?.backfillRunning ?? false;
+        const status = await unwrap(api.brands.status.$get());
+        if (wasRunning) {
+            void client.invalidateQueries({ queryKey: BRAND_MATCHES_KEY });
+        }
+        return status;
+    },
+    refetchInterval: (query) =>
+        query.state.data?.backfillRunning ? BACKFILL_POLL_MS : false,
 });
 
 /**
@@ -38,8 +63,6 @@ export function brandLogosOn(
     );
 }
 
-const BRAND_MATCHES_KEY = ["brand-matches"];
-
 export const brandMatchesQuery = queryOptions({
     queryKey: BRAND_MATCHES_KEY,
     queryFn: async () => {
@@ -48,12 +71,6 @@ export const brandMatchesQuery = queryOptions({
         return matches;
     },
 });
-
-/**
- * Opting in backfills the matches in the background, so they are fetched
- * once more after this long.
- */
-const BACKFILL_REFETCH_MS = 10_000;
 
 /**
  * Which brand logo switches apply to the signed-in user; `null` while
@@ -119,17 +136,6 @@ export function useSetUserBrandLogos() {
                 apiErrorMessage(apiErrorCode(error)) ??
                     m.settings_brand_logos_failed(),
             );
-        },
-        onSuccess: (_result, enabled) => {
-            if (enabled) {
-                setTimeout(
-                    () =>
-                        void queryClient.invalidateQueries({
-                            queryKey: BRAND_MATCHES_KEY,
-                        }),
-                    BACKFILL_REFETCH_MS,
-                );
-            }
         },
         onSettled: () =>
             Promise.all([

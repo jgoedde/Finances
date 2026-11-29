@@ -4,12 +4,13 @@ import type { BrandCache } from "#/features/brands/brand-cache.ts";
 
 /**
  * Brand logos for an app instance with the logo.dev keys set: the cache in
- * front of the provider, and the publishable key the browser loads
- * candidate logos with.
+ * front of the provider, the publishable key the browser loads candidate
+ * logos with, and the users whose backfill is running.
  */
 export interface Brands {
     cache: BrandCache;
     publishableKey: string;
+    runningBackfills: Set<string>;
 }
 
 /**
@@ -65,6 +66,7 @@ export async function brandLogosStatus(
         available,
         instanceEnabled: available && (await isInstanceSwitchOn(db)),
         userEnabled: row?.brand_logos === 1,
+        backfillRunning: brands?.runningBackfills.has(userId) ?? false,
     };
 }
 
