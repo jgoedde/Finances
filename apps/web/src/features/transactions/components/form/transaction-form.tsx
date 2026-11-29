@@ -29,10 +29,10 @@ interface TransactionFormProps {
     relation?: TransactionFormRelation;
 
     /**
-     * Shown in the app bar before the delete action (the saved transaction's
+     * App bar actions before the delete action (the saved transaction's
      * logo in the detail).
      */
-    avatar?: ReactNode;
+    actions?: ReactNode;
 }
 
 /**
@@ -46,7 +46,7 @@ export function TransactionForm({
     title,
     canSplit = false,
     relation,
-    avatar,
+    actions,
 }: TransactionFormProps) {
     const {
         amountInputRef,
@@ -80,9 +80,9 @@ export function TransactionForm({
             <TopAppBar
                 title={title}
                 actions={
-                    (avatar != null || typeof onDelete === "function") && (
+                    (actions != null || typeof onDelete === "function") && (
                         <>
-                            {avatar}
+                            {actions}
                             {typeof onDelete === "function" && (
                                 <DeleteButton
                                     title={m.transaction_delete_title()}

@@ -1,6 +1,4 @@
-import { Card } from "#/components/ui/card.tsx";
-import { Switch } from "#/components/ui/switch.tsx";
-import { BrandAttribution } from "#/features/brands/brand-attribution.tsx";
+import { BrandLogosSwitchCard } from "#/features/brands/brand-logos-switch-card.tsx";
 import {
     useInstanceBrandLogos,
     useSetInstanceBrandLogos,
@@ -20,25 +18,13 @@ export function InstanceBrandLogosCard() {
     }
 
     return (
-        <Card className={"gap-3 p-4 md:max-w-md"}>
-            <div className="flex items-center justify-between gap-4">
-                <h2 className="font-brand text-title-large">
-                    <label htmlFor={"instance-brand-logos"}>
-                        {m.admin_brand_logos_title()}
-                    </label>
-                </h2>
-                <Switch
-                    id={"instance-brand-logos"}
-                    checked={instance.enabled}
-                    onCheckedChange={(enabled) =>
-                        setInstanceBrandLogos.mutate(enabled)
-                    }
-                />
-            </div>
-            <p className="text-body-medium text-on-surface-variant">
-                {m.admin_brand_logos_description()}
-            </p>
-            <BrandAttribution />
-        </Card>
+        <BrandLogosSwitchCard
+            id={"instance-brand-logos"}
+            title={m.admin_brand_logos_title()}
+            description={m.admin_brand_logos_description()}
+            checked={instance.enabled}
+            onCheckedChange={(enabled) => setInstanceBrandLogos.mutate(enabled)}
+            className={"md:max-w-md"}
+        />
     );
 }

@@ -1,4 +1,5 @@
 import {
+    type QueryKey,
     queryOptions,
     useMutation,
     useQuery,
@@ -7,6 +8,7 @@ import {
 import {
     type BrandLogosStatus,
     type BrandMatch,
+    type InstanceBrandLogos,
     counterpartyKey,
 } from "@finances/shared";
 import { toast } from "sonner";
@@ -113,35 +115,59 @@ export function useBrandLogo(
 }
 
 /**
- * Opts the signed-in user in or out of brand logos.
+ * A brand logo switch stored in the cached `queryKey`: `apply` shows the new
+ * state right away, a refusal rolls it back with a toast (`failed` unless
+ * the error has its own message), and `queryKey` plus `invalidates` are
+ * refetched afterwards.
  */
-export function useSetUserBrandLogos() {
+function useSwitchMutation<T>({
+    queryKey,
+    put,
+    apply,
+    failed,
+    invalidates,
+}: {
+    queryKey: QueryKey;
+    put: (enabled: boolean) => Promise<unknown>;
+    apply: (data: T, enabled: boolean) => T;
+    failed: () => string;
+    invalidates: QueryKey;
+}) {
     const queryClient = useQueryClient();
-    const { queryKey } = brandStatusQuery;
     return useMutation({
-        mutationFn: (enabled: boolean) =>
-            unwrap(api.brands.settings.$put({ json: { enabled } })),
+        mutationFn: put,
         onMutate: async (enabled) => {
             await queryClient.cancelQueries({ queryKey });
-            const previous = queryClient.getQueryData(queryKey);
-            queryClient.setQueryData(
+            const previous = queryClient.getQueryData<T>(queryKey);
+            queryClient.setQueryData<T>(
                 queryKey,
-                (status) => status && { ...status, userEnabled: enabled },
+                (data) => data && apply(data, enabled),
             );
             return { previous };
         },
         onError: (error, _enabled, context) => {
             queryClient.setQueryData(queryKey, context?.previous);
-            toast.error(
-                apiErrorMessage(apiErrorCode(error)) ??
-                    m.settings_brand_logos_failed(),
-            );
+            toast.error(apiErrorMessage(apiErrorCode(error)) ?? failed());
         },
         onSettled: () =>
             Promise.all([
                 queryClient.invalidateQueries({ queryKey }),
-                queryClient.invalidateQueries({ queryKey: BRAND_MATCHES_KEY }),
+                queryClient.invalidateQueries({ queryKey: invalidates }),
             ]),
+    });
+}
+
+/**
+ * Opts the signed-in user in or out of brand logos.
+ */
+export function useSetUserBrandLogos() {
+    return useSwitchMutation<BrandLogosStatus>({
+        queryKey: BRAND_STATUS_KEY,
+        put: (enabled) =>
+            unwrap(api.brands.settings.$put({ json: { enabled } })),
+        apply: (status, enabled) => ({ ...status, userEnabled: enabled }),
+        failed: m.settings_brand_logos_failed,
+        invalidates: BRAND_MATCHES_KEY,
     });
 }
 
@@ -161,34 +187,13 @@ export function useInstanceBrandLogos() {
  * Admin-only: switches brand logos on or off for the instance.
  */
 export function useSetInstanceBrandLogos() {
-    const queryClient = useQueryClient();
-    const { queryKey } = instanceBrandLogosQuery;
-    return useMutation({
-        mutationFn: (enabled: boolean) =>
+    return useSwitchMutation<InstanceBrandLogos>({
+        queryKey: instanceBrandLogosQuery.queryKey,
+        put: (enabled) =>
             unwrap(api.admin["brand-logos"].$put({ json: { enabled } })),
-        onMutate: async (enabled) => {
-            await queryClient.cancelQueries({ queryKey });
-            const previous = queryClient.getQueryData(queryKey);
-            queryClient.setQueryData(
-                queryKey,
-                (instance) => instance && { ...instance, enabled },
-            );
-            return { previous };
-        },
-        onError: (error, _enabled, context) => {
-            queryClient.setQueryData(queryKey, context?.previous);
-            toast.error(
-                apiErrorMessage(apiErrorCode(error)) ??
-                    m.admin_brand_logos_failed(),
-            );
-        },
-        onSettled: () =>
-            Promise.all([
-                queryClient.invalidateQueries({ queryKey }),
-                queryClient.invalidateQueries({
-                    queryKey: brandStatusQuery.queryKey,
-                }),
-            ]),
+        apply: (instance, enabled) => ({ ...instance, enabled }),
+        failed: m.admin_brand_logos_failed,
+        invalidates: BRAND_STATUS_KEY,
     });
 }
 
@@ -221,8 +226,8 @@ export function useLookUpBrand() {
     return useMutation({
         mutationFn: (counterparty: string) =>
             unwrap(api.brands.lookup.$post({ json: { counterparty } })),
-        onSuccess: async (lookup) => {
-            if (lookup.status === "matched" || lookup.status === "no_brand") {
+        onSettled: async (lookup) => {
+            if (lookup?.status === "matched" || lookup?.status === "no_brand") {
                 await queryClient.invalidateQueries({
                     queryKey: BRAND_MATCHES_KEY,
                 });

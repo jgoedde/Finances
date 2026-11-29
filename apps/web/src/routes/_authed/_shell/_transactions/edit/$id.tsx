@@ -18,7 +18,7 @@ import {
 import { syncLaterHint } from "#/features/sync/connectivity.ts";
 import { apiErrorCode } from "#/api/api-errors.ts";
 import { useCategories } from "#/features/categories/category-queries.ts";
-import { BrandAvatarButton } from "#/features/transactions/components/form/brand-avatar-button.tsx";
+import { BrandAvatarButton } from "#/features/brands/brand-avatar-button.tsx";
 import { m } from "#/paraglide/messages.js";
 
 export const Route = createFileRoute("/_authed/_shell/_transactions/edit/$id")({
@@ -121,7 +121,7 @@ function RouteComponent() {
             onSubmit={onTransactionFormSubmit}
             title={m.transaction_edit()}
             relation={findTransactionFormRelation(queryClient, transaction)}
-            avatar={
+            actions={
                 <BrandAvatarButton
                     counterparty={transaction.counterparty}
                     category={categories.find(
