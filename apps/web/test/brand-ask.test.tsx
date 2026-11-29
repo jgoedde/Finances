@@ -31,6 +31,7 @@ const status: BrandLogosStatus = {
     available: true,
     instanceEnabled: true,
     userEnabled: true,
+    backfillRunning: false,
 };
 
 const uncertain: BrandLookup = {

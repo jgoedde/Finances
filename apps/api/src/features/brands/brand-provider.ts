@@ -2,7 +2,7 @@
  * A brand a search found for a name. Brands are keyed by their domain
  * (logo.dev search results carry no brand id).
  */
-export interface BrandCandidate {
+export interface ProviderBrand {
     name: string;
     domain: string;
 }
@@ -23,7 +23,7 @@ export interface Logo {
 export type NotNow = { status: "not_now" };
 
 export type SearchResult =
-    { status: "ok"; candidates: BrandCandidate[] } | NotNow;
+    { status: "ok"; candidates: ProviderBrand[] } | NotNow;
 
 export type LogoResult =
     { status: "ok"; logo: Logo } | { status: "not_found" } | NotNow;

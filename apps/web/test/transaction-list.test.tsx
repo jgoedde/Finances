@@ -263,6 +263,7 @@ describe("brand logos", () => {
         available: true,
         instanceEnabled: true,
         userEnabled: true,
+        backfillRunning: false,
     };
     const lidl = expense("lidl", { counterparty: "  LIDL ", amount: 8 });
 
@@ -273,8 +274,9 @@ describe("brand logos", () => {
                 {
                     counterpartyKey: "lidl",
                     brand: { name: "Lidl", domain: "lidl.de" },
+                    logoStored: true,
                 },
-                { counterpartyKey: "bäcker", brand: null },
+                { counterpartyKey: "bäcker", brand: null, logoStored: false },
             ],
         };
     }

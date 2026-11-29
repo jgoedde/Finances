@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
+import { access, mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { counterpartyKey } from "@finances/shared";
 import { nanoid } from "nanoid";
@@ -106,6 +106,21 @@ export function createBrandCache({
         },
 
         /**
+         * Whether the brand's logo is stored, so serving it costs no provider
+         * request. Never downloads.
+         */
+        async hasLogo(domain: string): Promise<boolean> {
+            if (!DOMAIN.test(domain)) {
+                return false;
+            }
+            return (
+                logos.has(domain) ||
+                // The metadata is written last and marks the logo complete.
+                (await exists(join(logosDir, `${domain}.json`)))
+            );
+        },
+
+        /**
          * The brand's logo, downloaded from the provider the first time.
          */
         async logo(domain: string): Promise<LogoResult> {
@@ -133,6 +148,15 @@ export function createBrandCache({
             return { status: "ok", logo };
         },
     };
+}
+
+async function exists(path: string) {
+    try {
+        await access(path);
+        return true;
+    } catch {
+        return false;
+    }
 }
 
 async function readOptional(path: string) {

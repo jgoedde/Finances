@@ -1,22 +1,54 @@
 import {
+    type QueryKey,
     queryOptions,
     useMutation,
     useQuery,
     useQueryClient,
 } from "@tanstack/react-query";
-import type { BrandLogosStatus } from "@finances/shared";
+import {
+    type BrandLogosStatus,
+    type BrandMatch,
+    type InstanceBrandLogos,
+    counterpartyKey,
+} from "@finances/shared";
 import { toast } from "sonner";
 import { api, unwrap } from "#/api/api-client.ts";
 import { apiErrorCode, apiErrorMessage } from "#/api/api-errors.ts";
+import { logoPath, warmLogoCache } from "#/features/brands/brand-logos.ts";
 import { m } from "#/paraglide/messages.js";
 
 // The brand logo switches (ADR 0010: keys, instance, user) are online-only:
 // nothing is queued. They show the new state right away and roll back when
 // the server refuses.
 
+const BRAND_STATUS_KEY = ["brand-status"];
+
+const BRAND_MATCHES_KEY = ["brand-matches"];
+
+/**
+ * How often the status (and with it the matches) is fetched while the
+ * backfill started by the user's opt-in runs.
+ */
+const BACKFILL_POLL_MS = 15_000;
+
+/**
+ * Polled while the backfill runs; each poll then refetches the matches, and
+ * so does the one that sees it ended (its last matches).
+ */
 export const brandStatusQuery = queryOptions({
-    queryKey: ["brand-status"],
-    queryFn: () => unwrap(api.brands.status.$get()),
+    queryKey: BRAND_STATUS_KEY,
+    queryFn: async ({ client }) => {
+        const wasRunning =
+            client.getQueryData<BrandLogosStatus>(BRAND_STATUS_KEY)
+                ?.backfillRunning ?? false;
+        const status = await unwrap(api.brands.status.$get());
+        if (wasRunning) {
+            void client.invalidateQueries({ queryKey: BRAND_MATCHES_KEY });
+        }
+        return status;
+    },
+    refetchInterval: (query) =>
+        query.state.data?.backfillRunning ? BACKFILL_POLL_MS : false,
 });
 
 /**
@@ -33,16 +65,14 @@ export function brandLogosOn(
     );
 }
 
-/**
- * Key of the user's brand matches (`brandMatchesQuery` in `brand-logos.ts`).
- */
-export const BRAND_MATCHES_KEY = ["brand-matches"];
-
-/**
- * Opting in backfills the matches in the background, so they are fetched
- * once more after this long.
- */
-const BACKFILL_REFETCH_MS = 10_000;
+export const brandMatchesQuery = queryOptions({
+    queryKey: BRAND_MATCHES_KEY,
+    queryFn: async () => {
+        const matches = await unwrap(api.brands.matches.$get());
+        void warmLogoCache(matches);
+        return matches;
+    },
+});
 
 /**
  * Which brand logo switches apply to the signed-in user; `null` while
@@ -53,46 +83,91 @@ export function useBrandLogosStatus() {
 }
 
 /**
- * Opts the signed-in user in or out of brand logos.
+ * Whether logos show (and lookups run) for the user; `false` while loading.
  */
-export function useSetUserBrandLogos() {
+export function useBrandLogosOn() {
+    return brandLogosOn(useBrandLogosStatus());
+}
+
+function byCounterpartyKey(matches: BrandMatch[]) {
+    return new Map(matches.map((match) => [match.counterpartyKey, match]));
+}
+
+/**
+ * The logo of the counterparty's matched brand; `null` while loading, without
+ * a match, for "no brand" and while brand logos are off for the user.
+ */
+export function useBrandLogo(
+    counterparty: string,
+): { name: string; src: string } | null {
+    const enabled = useBrandLogosOn();
+    const matches = useQuery({
+        ...brandMatchesQuery,
+        enabled,
+        select: byCounterpartyKey,
+    }).data;
+    const brand = matches?.get(counterpartyKey(counterparty))?.brand;
+
+    if (!enabled || brand == null) {
+        return null;
+    }
+    return { name: brand.name, src: logoPath(brand.domain) };
+}
+
+/**
+ * A brand logo switch stored in the cached `queryKey`: `apply` shows the new
+ * state right away, a refusal rolls it back with a toast (`failed` unless
+ * the error has its own message), and `queryKey` plus `invalidates` are
+ * refetched afterwards.
+ */
+function useSwitchMutation<T>({
+    queryKey,
+    put,
+    apply,
+    failed,
+    invalidates,
+}: {
+    queryKey: QueryKey;
+    put: (enabled: boolean) => Promise<unknown>;
+    apply: (data: T, enabled: boolean) => T;
+    failed: () => string;
+    invalidates: QueryKey;
+}) {
     const queryClient = useQueryClient();
-    const { queryKey } = brandStatusQuery;
     return useMutation({
-        mutationFn: (enabled: boolean) =>
-            unwrap(api.brands.settings.$put({ json: { enabled } })),
+        mutationFn: put,
         onMutate: async (enabled) => {
             await queryClient.cancelQueries({ queryKey });
-            const previous = queryClient.getQueryData(queryKey);
-            queryClient.setQueryData(
+            const previous = queryClient.getQueryData<T>(queryKey);
+            queryClient.setQueryData<T>(
                 queryKey,
-                (status) => status && { ...status, userEnabled: enabled },
+                (data) => data && apply(data, enabled),
             );
             return { previous };
         },
         onError: (error, _enabled, context) => {
             queryClient.setQueryData(queryKey, context?.previous);
-            toast.error(
-                apiErrorMessage(apiErrorCode(error)) ??
-                    m.settings_brand_logos_failed(),
-            );
-        },
-        onSuccess: (_result, enabled) => {
-            if (enabled) {
-                setTimeout(
-                    () =>
-                        void queryClient.invalidateQueries({
-                            queryKey: BRAND_MATCHES_KEY,
-                        }),
-                    BACKFILL_REFETCH_MS,
-                );
-            }
+            toast.error(apiErrorMessage(apiErrorCode(error)) ?? failed());
         },
         onSettled: () =>
             Promise.all([
                 queryClient.invalidateQueries({ queryKey }),
-                queryClient.invalidateQueries({ queryKey: BRAND_MATCHES_KEY }),
+                queryClient.invalidateQueries({ queryKey: invalidates }),
             ]),
+    });
+}
+
+/**
+ * Opts the signed-in user in or out of brand logos.
+ */
+export function useSetUserBrandLogos() {
+    return useSwitchMutation<BrandLogosStatus>({
+        queryKey: BRAND_STATUS_KEY,
+        put: (enabled) =>
+            unwrap(api.brands.settings.$put({ json: { enabled } })),
+        apply: (status, enabled) => ({ ...status, userEnabled: enabled }),
+        failed: m.settings_brand_logos_failed,
+        invalidates: BRAND_MATCHES_KEY,
     });
 }
 
@@ -112,34 +187,13 @@ export function useInstanceBrandLogos() {
  * Admin-only: switches brand logos on or off for the instance.
  */
 export function useSetInstanceBrandLogos() {
-    const queryClient = useQueryClient();
-    const { queryKey } = instanceBrandLogosQuery;
-    return useMutation({
-        mutationFn: (enabled: boolean) =>
+    return useSwitchMutation<InstanceBrandLogos>({
+        queryKey: instanceBrandLogosQuery.queryKey,
+        put: (enabled) =>
             unwrap(api.admin["brand-logos"].$put({ json: { enabled } })),
-        onMutate: async (enabled) => {
-            await queryClient.cancelQueries({ queryKey });
-            const previous = queryClient.getQueryData(queryKey);
-            queryClient.setQueryData(
-                queryKey,
-                (instance) => instance && { ...instance, enabled },
-            );
-            return { previous };
-        },
-        onError: (error, _enabled, context) => {
-            queryClient.setQueryData(queryKey, context?.previous);
-            toast.error(
-                apiErrorMessage(apiErrorCode(error)) ??
-                    m.admin_brand_logos_failed(),
-            );
-        },
-        onSettled: () =>
-            Promise.all([
-                queryClient.invalidateQueries({ queryKey }),
-                queryClient.invalidateQueries({
-                    queryKey: brandStatusQuery.queryKey,
-                }),
-            ]),
+        apply: (instance, enabled) => ({ ...instance, enabled }),
+        failed: m.admin_brand_logos_failed,
+        invalidates: BRAND_STATUS_KEY,
     });
 }
 
@@ -172,8 +226,8 @@ export function useLookUpBrand() {
     return useMutation({
         mutationFn: (counterparty: string) =>
             unwrap(api.brands.lookup.$post({ json: { counterparty } })),
-        onSuccess: async (lookup) => {
-            if (lookup.status === "matched" || lookup.status === "no_brand") {
+        onSettled: async (lookup) => {
+            if (lookup?.status === "matched" || lookup?.status === "no_brand") {
                 await queryClient.invalidateQueries({
                     queryKey: BRAND_MATCHES_KEY,
                 });

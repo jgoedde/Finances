@@ -5,7 +5,5 @@ import { brandLogosStatus } from "#/features/brands/brand-logos.ts";
  * Which brand logo switches apply to the signed-in user.
  */
 export const getBrandLogosStatus = factory.createHandlers(async (c) =>
-    c.json(
-        await brandLogosStatus(c.var.db, c.var.brands !== null, c.var.userId),
-    ),
+    c.json(await brandLogosStatus(c.var.db, c.var.brands, c.var.userId)),
 );

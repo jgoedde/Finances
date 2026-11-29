@@ -10,6 +10,7 @@ const status: BrandLogosStatus = {
     available: true,
     instanceEnabled: true,
     userEnabled: false,
+    backfillRunning: false,
 };
 
 /**

@@ -20,6 +20,12 @@ export interface BrandLogosStatus {
      * The user opted in (kept while the instance is off).
      */
     userEnabled: boolean;
+
+    /**
+     * The backfill started by the user's opt-in is still looking up their
+     * counterparties, so more matches are on the way.
+     */
+    backfillRunning: boolean;
 }
 
 /**
@@ -46,6 +52,15 @@ export const brandLogosSwitchSchema = z.object({ enabled: z.boolean() });
 export interface BrandMatch {
     counterpartyKey: string;
     brand: { name: string; domain: string } | null;
+}
+
+/**
+ * A match as listed, with whether the server has its brand's logo stored
+ * (serving a stored logo costs no logo.dev credit). Always `false` for "no
+ * brand".
+ */
+export interface ListedBrandMatch extends BrandMatch {
+    logoStored: boolean;
 }
 
 /**

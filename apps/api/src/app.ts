@@ -6,9 +6,9 @@ import {
     categoryRoutes,
     fixedCostCategoryRoutes,
 } from "./features/categories/routes.ts";
-import type { BrandProvider } from "./features/brands/brand-provider.ts";
-import { createBrandCache } from "./features/brands/brand-cache.ts";
-import { adminBrandLogoRoutes, brandRoutes } from "./features/brands/routes.ts";
+import type { BrandProvider } from "#/features/brands/brand-provider.ts";
+import { createBrandCache } from "#/features/brands/brand-cache.ts";
+import { adminBrandLogoRoutes, brandRoutes } from "#/features/brands/routes.ts";
 import { defaultCategoryRoutes } from "./features/default-categories/routes.ts";
 import { dataTransferRoutes } from "./features/data-transfer/routes.ts";
 import { fixedCostRoutes } from "./features/fixed-costs/routes.ts";
@@ -16,7 +16,7 @@ import { insightRoutes } from "./features/insights/routes.ts";
 import { adminLinkRoutes, linkRoutes } from "./features/links/routes.ts";
 import { transactionRoutes } from "./features/transactions/routes.ts";
 import { apiError } from "./http/api-error.ts";
-import { type RunInBackground, runDetached } from "./http/background.ts";
+import { type RunInBackground, runDetached } from "#/http/background.ts";
 import { type AppEnv, requireAdmin, requireUser } from "./http/session.ts";
 
 /**
@@ -38,9 +38,10 @@ export function createApp(
     } | null = null,
     runInBackground: RunInBackground = runDetached,
 ) {
-    const brandCache = brands && {
-        ...createBrandCache(brands),
+    const brandLogos = brands && {
+        cache: createBrandCache(brands),
         publishableKey: brands.publishableKey,
+        runningBackfills: new Set<string>(),
     };
     const app = new Hono<AppEnv>().basePath("/api");
 
@@ -57,7 +58,7 @@ export function createApp(
     app.use(async (c, next) => {
         c.set("db", db);
         c.set("auth", auth);
-        c.set("brands", brandCache);
+        c.set("brands", brandLogos);
         c.set("runInBackground", runInBackground);
         await next();
     });

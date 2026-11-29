@@ -2,16 +2,17 @@ import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
-import type { BrandCandidate, Logo } from "#/features/brands/brand-provider.ts";
+import type { ListedBrandMatch } from "@finances/shared";
+import type { ProviderBrand, Logo } from "#/features/brands/brand-provider.ts";
 import { fakeBrandProvider } from "./fake-brand-provider.ts";
-import { type Client, createTestApp } from "./test-app.ts";
+import { type Client, createTestApp, json } from "./test-app.ts";
 
 const REWE_LOGO: Logo = {
     bytes: new Uint8Array([1, 2, 3]),
     contentType: "image/webp",
 };
 
-const BRANDS: Record<string, BrandCandidate[]> = {
+const BRANDS: Record<string, ProviderBrand[]> = {
     rewe: [{ name: "REWE", domain: "rewe.de" }],
     aldi: [{ name: "Aldi", domain: "aldi.com" }],
     // No logo.
@@ -178,5 +179,66 @@ describe("brand logo image", () => {
 
         expect(response.status).toBe(409);
         expect(provider.calls.downloadLogo).toEqual([]);
+    });
+});
+
+describe("stored logos in the matches", () => {
+    const listed = async (client: Client) =>
+        json<ListedBrandMatch[]>(client("/api/brands/matches"));
+
+    it("tells which matched logos are stored, without downloading any", async () => {
+        const { alice, provider } = await setUp();
+        await match(alice, "Rewe");
+        await match(alice, "Aldi");
+        await logo(alice, "rewe.de");
+
+        expect(await listed(alice)).toEqual([
+            {
+                counterpartyKey: "aldi",
+                brand: { name: "Aldi", domain: "aldi.com" },
+                logoStored: false,
+            },
+            {
+                counterpartyKey: "rewe",
+                brand: { name: "REWE", domain: "rewe.de" },
+                logoStored: true,
+            },
+        ]);
+        expect(provider.calls.downloadLogo).toEqual(["rewe.de"]);
+    });
+
+    it("counts a logo another user's request stored", async () => {
+        const { alice, bob } = await setUp();
+        await match(alice, "Rewe");
+        await match(bob, "Rewe");
+        await logo(bob, "rewe.de");
+
+        expect(await listed(alice)).toEqual([
+            expect.objectContaining({ logoStored: true }),
+        ]);
+    });
+
+    it("counts a logo stored on disk before a restart", async () => {
+        const logoDir = await newLogoDir();
+        const before = await setUp(logoDir);
+        await match(before.alice, "Rewe");
+        await logo(before.alice, "rewe.de");
+
+        const after = await setUp(logoDir);
+        await match(after.alice, "Rewe");
+
+        expect(await listed(after.alice)).toEqual([
+            expect.objectContaining({ logoStored: true }),
+        ]);
+        expect(after.provider.calls.downloadLogo).toEqual([]);
+    });
+
+    it("stores no logo for no brand", async () => {
+        const { alice } = await setUp();
+        await match(alice, "Anna Müller");
+
+        expect(await listed(alice)).toEqual([
+            { counterpartyKey: "anna müller", brand: null, logoStored: false },
+        ]);
     });
 });

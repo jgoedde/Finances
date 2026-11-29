@@ -24,6 +24,12 @@ import { m } from "#/paraglide/messages.js";
  */
 const TOP_CANDIDATES = 3;
 
+/**
+ * A tile in the row of big logos (the top candidates and "no logo").
+ */
+const TILE_CLASS_NAME = `@container flex min-w-0 cursor-pointer flex-col
+    items-center gap-2 rounded-lg p-2 state-layer focus-ring`;
+
 interface BrandDialogProps {
     counterparty: string;
 
@@ -130,9 +136,7 @@ export const BrandDialog = createCallable<BrandDialogProps, BrandChoice>(
                             <button
                                 key={candidate.domain}
                                 type={"button"}
-                                className={`@container flex min-w-0 cursor-pointer
-                                flex-col items-center gap-2 rounded-lg p-2
-                                state-layer focus-ring`}
+                                className={TILE_CLASS_NAME}
                                 onClick={() =>
                                     choose({ kind: "brand", brand: candidate })
                                 }
@@ -158,9 +162,7 @@ export const BrandDialog = createCallable<BrandDialogProps, BrandChoice>(
                         ))}
                         <button
                             type={"button"}
-                            className={`@container flex min-w-0 cursor-pointer
-                            flex-col items-center gap-2 rounded-lg p-2
-                            state-layer focus-ring`}
+                            className={TILE_CLASS_NAME}
                             onClick={() => choose({ kind: "none" })}
                         >
                             <span

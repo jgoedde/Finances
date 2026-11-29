@@ -2,7 +2,7 @@ import { type ComponentProps, useState } from "react";
 import type { Category } from "@finances/shared";
 import { DynamicIcon } from "lucide-react/dynamic";
 import MessageCircleQuestion from "~icons/material-symbols/help-outline-rounded";
-import { useBrandLogo } from "#/features/brands/brand-logos.ts";
+import { useBrandLogo } from "#/features/brands/brand-queries.ts";
 import { getCategoryName } from "#/features/transactions/utils/transaction-utils.ts";
 import { paletteFromHex, toneStyle } from "#/utils/color.ts";
 import { cn } from "#/lib/cn.ts";

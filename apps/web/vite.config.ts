@@ -6,6 +6,7 @@ import { VitePWA } from "vite-plugin-pwa";
 import { paraglideVitePlugin } from "@inlang/paraglide-js";
 import Icons from "unplugin-icons/vite";
 import rootPackage from "../../package.json" with { type: "json" };
+import { LOGO_CACHE_NAME } from "./src/features/brands/logo-cache-name.ts";
 
 // https://vite.dev/config/
 export default defineConfig({
@@ -63,13 +64,12 @@ export default defineConfig({
                         // Matched brand logos never change (the API sends
                         // them immutable), so they show offline too. Only
                         // 200s: a 404 or a 503 ("not now") must be asked
-                        // again. The cache name is `LOGO_CACHE` in
-                        // `features/brands/brand-logos.ts`.
+                        // again.
                         urlPattern: ({ url }) =>
                             url.pathname.startsWith("/api/brands/logos/"),
                         handler: "CacheFirst",
                         options: {
-                            cacheName: "brand-logos",
+                            cacheName: LOGO_CACHE_NAME,
                             expiration: {
                                 maxEntries: 1000,
                                 maxAgeSeconds: 365 * 24 * 60 * 60,
