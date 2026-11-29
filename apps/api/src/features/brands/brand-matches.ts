@@ -6,8 +6,9 @@ import {
 } from "@finances/shared";
 import type { DB } from "#/db/database.ts";
 import type { BrandMatchesTable } from "#/db/schema.ts";
-import type { BrandCandidate as ProviderCandidate } from "#/features/brands/brand-provider.ts";
+import type { ProviderBrand } from "#/features/brands/brand-provider.ts";
 import type { BrandCache } from "#/features/brands/brand-cache.ts";
+import type { Brands } from "#/features/brands/brand-logos.ts";
 
 /**
  * Candidate logos are shown at up to 112 px; `retina` doubles that.
@@ -21,8 +22,8 @@ const CANDIDATE_LOGO_SIZE = 112;
  */
 function certainCandidate(
     counterparty: string,
-    candidates: ProviderCandidate[],
-): ProviderCandidate | null {
+    candidates: ProviderBrand[],
+): ProviderBrand | null {
     const key = counterpartyKey(counterparty);
     const exact = candidates.filter((it) => counterpartyKey(it.name) === key);
     return exact.length === 1 ? exact[0]! : null;
@@ -33,7 +34,7 @@ function certainCandidate(
  * with the publishable key.
  */
 export function withLogoUrls(
-    candidates: ProviderCandidate[],
+    candidates: ProviderBrand[],
     publishableKey: string,
 ): BrandCandidate[] {
     return candidates.map(({ name, domain }) => {
@@ -84,7 +85,7 @@ export async function listMatches(db: DB, userId: string) {
  */
 export async function listMatchesWithLogos(
     db: DB,
-    brands: BrandCache | null,
+    brands: Brands | null,
     userId: string,
 ): Promise<ListedBrandMatch[]> {
     const matches = await listMatches(db, userId);
@@ -94,7 +95,7 @@ export async function listMatchesWithLogos(
             logoStored:
                 brands !== null &&
                 match.brand !== null &&
-                (await brands.hasLogo(match.brand.domain)),
+                (await brands.cache.hasLogo(match.brand.domain)),
         })),
     );
 }
@@ -134,6 +135,22 @@ export async function hasMatchedBrand(
 }
 
 /**
+ * The row of the user's match for a counterparty.
+ */
+function matchValues(
+    userId: string,
+    counterparty: string,
+    brand: ProviderBrand | null,
+) {
+    return {
+        user_id: userId,
+        counterparty_key: counterpartyKey(counterparty),
+        brand_domain: brand?.domain ?? null,
+        brand_name: brand?.name ?? null,
+    };
+}
+
+/**
  * Records (or replaces) the user's match for a counterparty; `brand: null`
  * is "no brand".
  */
@@ -141,21 +158,17 @@ export async function saveMatch(
     db: DB,
     userId: string,
     counterparty: string,
-    brand: ProviderCandidate | null,
+    brand: ProviderBrand | null,
 ): Promise<BrandMatch> {
-    const columns = {
-        brand_domain: brand?.domain ?? null,
-        brand_name: brand?.name ?? null,
-    };
+    const values = matchValues(userId, counterparty, brand);
     const row = await db
         .insertInto("brand_matches")
-        .values({
-            user_id: userId,
-            counterparty_key: counterpartyKey(counterparty),
-            ...columns,
-        })
+        .values(values)
         .onConflict((oc) =>
-            oc.columns(["user_id", "counterparty_key"]).doUpdateSet(columns),
+            oc.columns(["user_id", "counterparty_key"]).doUpdateSet({
+                brand_domain: values.brand_domain,
+                brand_name: values.brand_name,
+            }),
         )
         .returning(MATCH_COLUMNS)
         .executeTakeFirstOrThrow();
@@ -170,16 +183,11 @@ async function recordFirstMatch(
     db: DB,
     userId: string,
     counterparty: string,
-    brand: ProviderCandidate | null,
+    brand: ProviderBrand | null,
 ): Promise<BrandMatch> {
     await db
         .insertInto("brand_matches")
-        .values({
-            user_id: userId,
-            counterparty_key: counterpartyKey(counterparty),
-            brand_domain: brand?.domain ?? null,
-            brand_name: brand?.name ?? null,
-        })
+        .values(matchValues(userId, counterparty, brand))
         .onConflict((oc) =>
             oc.columns(["user_id", "counterparty_key"]).doNothing(),
         )
@@ -192,11 +200,11 @@ async function recordFirstMatch(
  */
 type BrandResolution =
     | { status: "not_now" }
-    | { status: "uncertain"; candidates: ProviderCandidate[] }
+    | { status: "uncertain"; candidates: ProviderBrand[] }
     | {
           status: "matched";
           match: BrandMatch;
-          candidates: ProviderCandidate[];
+          candidates: ProviderBrand[];
       };
 
 /**

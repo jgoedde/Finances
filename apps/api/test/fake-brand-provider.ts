@@ -1,5 +1,5 @@
 import type {
-    BrandCandidate,
+    ProviderBrand,
     BrandProvider,
     Logo,
 } from "#/features/brands/brand-provider.ts";
@@ -13,7 +13,7 @@ export function fakeBrandProvider({
     brands = {},
     logos = {},
 }: {
-    brands?: Record<string, BrandCandidate[]>;
+    brands?: Record<string, ProviderBrand[]>;
     logos?: Record<string, Logo>;
 } = {}) {
     const calls = { search: [] as string[], downloadLogo: [] as string[] };

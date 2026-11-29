@@ -1,9 +1,9 @@
 import { createMiddleware } from "hono/factory";
 import type { Auth } from "../auth/auth.ts";
 import type { DB } from "../db/database.ts";
-import type { BrandCache } from "../features/brands/brand-cache.ts";
+import type { Brands } from "#/features/brands/brand-logos.ts";
 import { apiError } from "./api-error.ts";
-import type { RunInBackground } from "./background.ts";
+import type { RunInBackground } from "#/http/background.ts";
 
 export interface AppEnv {
     Variables: {
@@ -19,10 +19,9 @@ export interface AppEnv {
 
         /**
          * Set for every request by `createApp`; `null` without a brand
-         * provider (no logo.dev key). The publishable key is for the
-         * browser's candidate logo URLs only.
+         * provider (no logo.dev key).
          */
-        brands: (BrandCache & { publishableKey: string }) | null;
+        brands: Brands | null;
 
         /**
          * Set for every request by `createApp`.

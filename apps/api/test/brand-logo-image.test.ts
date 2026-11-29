@@ -2,16 +2,17 @@ import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
-import type { BrandCandidate, Logo } from "#/features/brands/brand-provider.ts";
+import type { ListedBrandMatch } from "@finances/shared";
+import type { ProviderBrand, Logo } from "#/features/brands/brand-provider.ts";
 import { fakeBrandProvider } from "./fake-brand-provider.ts";
-import { type Client, createTestApp } from "./test-app.ts";
+import { type Client, createTestApp, json } from "./test-app.ts";
 
 const REWE_LOGO: Logo = {
     bytes: new Uint8Array([1, 2, 3]),
     contentType: "image/webp",
 };
 
-const BRANDS: Record<string, BrandCandidate[]> = {
+const BRANDS: Record<string, ProviderBrand[]> = {
     rewe: [{ name: "REWE", domain: "rewe.de" }],
     aldi: [{ name: "Aldi", domain: "aldi.com" }],
     // No logo.
@@ -183,7 +184,7 @@ describe("brand logo image", () => {
 
 describe("stored logos in the matches", () => {
     const listed = async (client: Client) =>
-        (await (await client("/api/brands/matches")).json()) as unknown;
+        json<ListedBrandMatch[]>(client("/api/brands/matches"));
 
     it("tells which matched logos are stored, without downloading any", async () => {
         const { alice, provider } = await setUp();

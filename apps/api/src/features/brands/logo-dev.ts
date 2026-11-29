@@ -167,6 +167,8 @@ export function createLogoDevProvider({
                 logger.warn({ err: body.error }, "Unexpected logo.dev logo");
                 return NOT_NOW;
             }
+            // logo.dev documents `size` and `format` on the signed download
+            // URL ("Add size, format … to format the download").
             const url = new URL(body.data.data.url);
             url.searchParams.set("size", String(LOGO_SIZE));
             url.searchParams.set("format", "webp");

@@ -2,7 +2,10 @@ import { brandLogosSwitchSchema } from "@finances/shared";
 import { factory } from "#/http/factory.ts";
 import { validate } from "#/http/validate.ts";
 import { apiError } from "#/http/api-error.ts";
-import { brandLogosStatus } from "#/features/brands/brand-logos.ts";
+import {
+    brandLogosStatus,
+    saveUserSwitch,
+} from "#/features/brands/brand-logos.ts";
 import { backfillMatches } from "#/features/brands/brand-backfill.ts";
 
 /**
@@ -16,18 +19,11 @@ export const setUserBrandLogos = factory.createHandlers(
     async (c) => {
         const { db, brands, userId, runInBackground } = c.var;
         const { enabled } = c.req.valid("json");
-        const before = await brandLogosStatus(db, brands !== null, userId);
+        const before = await brandLogosStatus(db, brands, userId);
         if (enabled && !before.instanceEnabled) {
             return apiError(c, "brand_logos_disabled", 409);
         }
-        const brandLogos = enabled ? 1 : 0;
-        await db
-            .insertInto("user_settings")
-            .values({ user_id: userId, brand_logos: brandLogos })
-            .onConflict((oc) =>
-                oc.column("user_id").doUpdateSet({ brand_logos: brandLogos }),
-            )
-            .execute();
+        await saveUserSwitch(db, userId, enabled);
         if (brands && enabled && !before.userEnabled) {
             runInBackground("Brand backfill", () =>
                 backfillMatches(db, brands, userId),

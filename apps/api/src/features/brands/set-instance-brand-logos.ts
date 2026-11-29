@@ -2,6 +2,7 @@ import { brandLogosSwitchSchema } from "@finances/shared";
 import { factory } from "#/http/factory.ts";
 import { validate } from "#/http/validate.ts";
 import { apiError } from "#/http/api-error.ts";
+import { saveInstanceSwitch } from "#/features/brands/brand-logos.ts";
 
 /**
  * Admin-only: switches brand logos on or off for the instance. Switching on
@@ -15,10 +16,7 @@ export const setInstanceBrandLogos = factory.createHandlers(
         if (enabled && !available) {
             return apiError(c, "brand_logos_unavailable", 409);
         }
-        await c.var.db
-            .updateTable("instance_settings")
-            .set({ brand_logos_enabled: enabled ? 1 : 0 })
-            .execute();
+        await saveInstanceSwitch(c.var.db, enabled);
         return c.json({ available, enabled });
     },
 );

@@ -2,7 +2,7 @@ import { z } from "zod";
 import { factory } from "#/http/factory.ts";
 import { validate } from "#/http/validate.ts";
 import { apiError } from "#/http/api-error.ts";
-import { isBrandLogosOn } from "#/features/brands/brand-logos.ts";
+import { brandsIfOn } from "#/features/brands/brand-logos.ts";
 import { hasMatchedBrand } from "#/features/brands/brand-matches.ts";
 
 /**
@@ -26,9 +26,10 @@ const NOT_FOUND_CACHE_CONTROL = "private, max-age=86400";
 export const getBrandLogo = factory.createHandlers(
     validate("param", z.object({ domain: z.string() })),
     async (c) => {
-        const { db, brands, userId } = c.var;
+        const { db, userId } = c.var;
         c.header("Cache-Control", "no-store");
-        if (!brands || !(await isBrandLogosOn(db, true, userId))) {
+        const brands = await brandsIfOn(c.var);
+        if (!brands) {
             return apiError(c, "brand_logos_disabled", 409);
         }
         const { domain } = c.req.valid("param");
@@ -36,7 +37,7 @@ export const getBrandLogo = factory.createHandlers(
             return apiError(c, "not_found", 404);
         }
 
-        const result = await brands.logo(domain);
+        const result = await brands.cache.logo(domain);
         switch (result.status) {
             case "ok":
                 return c.body(result.logo.bytes, 200, {

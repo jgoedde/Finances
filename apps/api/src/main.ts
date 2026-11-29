@@ -4,7 +4,7 @@ import { Hono } from "hono";
 import { createApp } from "./app.ts";
 import { createUser } from "./auth/auth.ts";
 import { bootstrap } from "./bootstrap.ts";
-import { createLogoDevProvider } from "./features/brands/logo-dev.ts";
+import { createLogoDevProvider } from "#/features/brands/logo-dev.ts";
 import { apiError } from "./http/api-error.ts";
 import { requestLogger } from "./http/request-logger.ts";
 import { staticRoutes } from "./http/static.ts";

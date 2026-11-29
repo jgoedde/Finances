@@ -7,7 +7,7 @@ import type {
     BrandMatch,
     ListedBrandMatch,
 } from "@finances/shared";
-import type { BrandCandidate } from "#/features/brands/brand-provider.ts";
+import type { ProviderBrand } from "#/features/brands/brand-provider.ts";
 import { fakeBrandProvider } from "./fake-brand-provider.ts";
 import { type Client, createTestApp, json } from "./test-app.ts";
 
@@ -45,7 +45,7 @@ function logoUrl(domain: string) {
     return `https://img.logo.dev/${domain}?token=${PUBLISHABLE_KEY}&size=112&retina=true&format=webp&fallback=404`;
 }
 
-function withLogos(candidates: BrandCandidate[]) {
+function withLogos(candidates: ProviderBrand[]) {
     return candidates.map((it) => ({ ...it, logoUrl: logoUrl(it.domain) }));
 }
 
@@ -59,7 +59,7 @@ const ALDI = [
  * An app where the admin enabled brand logos and alice and bob opted in.
  */
 async function setUp(
-    brands: Record<string, BrandCandidate[]> = {},
+    brands: Record<string, ProviderBrand[]> = {},
     logoDir?: string,
 ) {
     const provider = fakeBrandProvider({ brands });

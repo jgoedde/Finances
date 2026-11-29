@@ -1,7 +1,6 @@
 import { counterpartyKey } from "@finances/shared";
 import type { DB } from "#/db/database.ts";
-import type { BrandCache } from "#/features/brands/brand-cache.ts";
-import { isBrandLogosOn } from "#/features/brands/brand-logos.ts";
+import { type Brands, brandsIfOn } from "#/features/brands/brand-logos.ts";
 import { listMatches, resolveBrand } from "#/features/brands/brand-matches.ts";
 
 /**
@@ -16,11 +15,7 @@ const WORKERS = 5;
  * aren't downloaded (they are fetched when first shown). Stops when brand
  * logos are switched off for the user meanwhile.
  */
-export async function backfillMatches(
-    db: DB,
-    brands: BrandCache,
-    userId: string,
-) {
+export async function backfillMatches(db: DB, brands: Brands, userId: string) {
     const matched = new Set(
         (await listMatches(db, userId)).map((it) => it.counterpartyKey),
     );
@@ -46,10 +41,10 @@ export async function backfillMatches(
             counterparty !== undefined;
             counterparty = queue.shift()
         ) {
-            if (!(await isBrandLogosOn(db, true, userId))) {
+            if (!(await brandsIfOn({ db, brands, userId }))) {
                 return;
             }
-            await resolveBrand(db, brands, userId, counterparty);
+            await resolveBrand(db, brands.cache, userId, counterparty);
         }
     }
     await Promise.all(Array.from({ length: WORKERS }, work));

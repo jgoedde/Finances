@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { BrandMatch, ListedBrandMatch } from "@finances/shared";
 import type {
-    BrandCandidate,
+    ProviderBrand,
     BrandProvider,
 } from "#/features/brands/brand-provider.ts";
 import { fakeBrandProvider } from "./fake-brand-provider.ts";
@@ -42,7 +42,7 @@ async function addTransactions(client: Client, counterparties: string[]) {
 /**
  * An app where the admin enabled brand logos and alice hasn't opted in yet.
  */
-async function setUp(brands: Record<string, BrandCandidate[]> = {}) {
+async function setUp(brands: Record<string, ProviderBrand[]> = {}) {
     const provider = fakeBrandProvider({ brands });
     const app = await createTestApp({ brandProvider: provider });
     const admin = (await app.signUp("admin", "admin")).client;
