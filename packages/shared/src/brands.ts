@@ -49,6 +49,15 @@ export interface BrandMatch {
 }
 
 /**
+ * A match as listed, with whether the server has its brand's logo stored
+ * (serving a stored logo costs no logo.dev credit). Always `false` for "no
+ * brand".
+ */
+export interface ListedBrandMatch extends BrandMatch {
+    logoStored: boolean;
+}
+
+/**
  * A brand a lookup found, with a logo URL the browser loads straight from
  * logo.dev's CDN (the server never fetches it).
  */

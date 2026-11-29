@@ -2,7 +2,11 @@ import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import type { BrandLookup, BrandMatch } from "@finances/shared";
+import type {
+    BrandLookup,
+    BrandMatch,
+    ListedBrandMatch,
+} from "@finances/shared";
 import type { BrandCandidate } from "#/features/brands/brand-provider.ts";
 import { fakeBrandProvider } from "./fake-brand-provider.ts";
 import { type Client, createTestApp, json } from "./test-app.ts";
@@ -29,8 +33,13 @@ const setMatch = (
         body: JSON.stringify({ counterparty, domain }),
     });
 
-const matches = (client: Client) =>
-    json<BrandMatch[]>(client("/api/brands/matches"));
+/**
+ * The user's matches without `logoStored` (see the logo image tests).
+ */
+const matches = async (client: Client): Promise<BrandMatch[]> =>
+    (await json<ListedBrandMatch[]>(client("/api/brands/matches"))).map(
+        ({ counterpartyKey, brand }) => ({ counterpartyKey, brand }),
+    );
 
 function logoUrl(domain: string) {
     return `https://img.logo.dev/${domain}?token=${PUBLISHABLE_KEY}&size=112&retina=true&format=webp&fallback=404`;

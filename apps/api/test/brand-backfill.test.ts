@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { BrandMatch } from "@finances/shared";
+import type { BrandMatch, ListedBrandMatch } from "@finances/shared";
 import type {
     BrandCandidate,
     BrandProvider,
@@ -12,8 +12,13 @@ import {
     transactionBody,
 } from "./test-app.ts";
 
-const matches = (client: Client) =>
-    json<BrandMatch[]>(client("/api/brands/matches"));
+/**
+ * The user's matches without `logoStored` (see the logo image tests).
+ */
+const matches = async (client: Client): Promise<BrandMatch[]> =>
+    (await json<ListedBrandMatch[]>(client("/api/brands/matches"))).map(
+        ({ counterpartyKey, brand }) => ({ counterpartyKey, brand }),
+    );
 
 function setUserSwitch(client: Client, enabled: boolean) {
     return client("/api/brands/settings", {

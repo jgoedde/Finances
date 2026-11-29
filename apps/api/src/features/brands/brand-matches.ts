@@ -1,6 +1,7 @@
 import {
     type BrandCandidate,
     type BrandMatch,
+    type ListedBrandMatch,
     counterpartyKey,
 } from "@finances/shared";
 import type { DB } from "#/db/database.ts";
@@ -75,6 +76,27 @@ export async function listMatches(db: DB, userId: string) {
         .orderBy("counterparty_key")
         .execute();
     return rows.map(toBrandMatch);
+}
+
+/**
+ * The user's matches with whether each logo is stored (`brands` is `null`
+ * without a provider: then none is). Downloads nothing.
+ */
+export async function listMatchesWithLogos(
+    db: DB,
+    brands: BrandCache | null,
+    userId: string,
+): Promise<ListedBrandMatch[]> {
+    const matches = await listMatches(db, userId);
+    return Promise.all(
+        matches.map(async (match) => ({
+            ...match,
+            logoStored:
+                brands !== null &&
+                match.brand !== null &&
+                (await brands.hasLogo(match.brand.domain)),
+        })),
+    );
 }
 
 /**

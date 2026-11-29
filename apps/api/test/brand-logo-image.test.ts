@@ -180,3 +180,64 @@ describe("brand logo image", () => {
         expect(provider.calls.downloadLogo).toEqual([]);
     });
 });
+
+describe("stored logos in the matches", () => {
+    const listed = async (client: Client) =>
+        (await (await client("/api/brands/matches")).json()) as unknown;
+
+    it("tells which matched logos are stored, without downloading any", async () => {
+        const { alice, provider } = await setUp();
+        await match(alice, "Rewe");
+        await match(alice, "Aldi");
+        await logo(alice, "rewe.de");
+
+        expect(await listed(alice)).toEqual([
+            {
+                counterpartyKey: "aldi",
+                brand: { name: "Aldi", domain: "aldi.com" },
+                logoStored: false,
+            },
+            {
+                counterpartyKey: "rewe",
+                brand: { name: "REWE", domain: "rewe.de" },
+                logoStored: true,
+            },
+        ]);
+        expect(provider.calls.downloadLogo).toEqual(["rewe.de"]);
+    });
+
+    it("counts a logo another user's request stored", async () => {
+        const { alice, bob } = await setUp();
+        await match(alice, "Rewe");
+        await match(bob, "Rewe");
+        await logo(bob, "rewe.de");
+
+        expect(await listed(alice)).toEqual([
+            expect.objectContaining({ logoStored: true }),
+        ]);
+    });
+
+    it("counts a logo stored on disk before a restart", async () => {
+        const logoDir = await newLogoDir();
+        const before = await setUp(logoDir);
+        await match(before.alice, "Rewe");
+        await logo(before.alice, "rewe.de");
+
+        const after = await setUp(logoDir);
+        await match(after.alice, "Rewe");
+
+        expect(await listed(after.alice)).toEqual([
+            expect.objectContaining({ logoStored: true }),
+        ]);
+        expect(after.provider.calls.downloadLogo).toEqual([]);
+    });
+
+    it("stores no logo for no brand", async () => {
+        const { alice } = await setUp();
+        await match(alice, "Anna Müller");
+
+        expect(await listed(alice)).toEqual([
+            { counterpartyKey: "anna müller", brand: null, logoStored: false },
+        ]);
+    });
+});
