@@ -15,7 +15,7 @@ Node version is pinned in `.nvmrc`. The repo is an npm workspaces monorepo: the 
 - `npm run lint`: ESLint in every workspace, in parallel (`concurrently`), with `--max-warnings 0`. The root `eslint.config.js` holds the shared defaults (`@eslint/js` + typescript-eslint recommended, ignores); each workspace's `eslint.config.js` extends it (web: React plugins and browser globals; api/shared: Node globals). Known violations are suppressed in `apps/web/eslint-suppressions.json`: don't add to it; after fixing one, run `npx eslint . --prune-suppressions` in that workspace.
 - `npm run format` / `npm run format:check`: Prettier with `--cache` (4-space indent, no plugins)
 - `npm run knip:check`: detect unused files and exports
-- `npm run dev:api`: start the API with `node --watch` (copy `apps/api/.env.example` to `apps/api/.env` first). Run it alongside `npm run dev:web`.
+- `npm run dev:api`: start the API with `node --watch` (copy `.env.example` to `.env` in the repo root first; relative paths in it resolve against `apps/api`). Run it alongside `npm run dev:web`.
 - `npm run cli -w @finances/api -- invite`: operator CLI (commander, `src/cli/`; one file per command in `src/cli/commands/`): `invite`, `reset-password <username>`, `users`, `backup` (snapshot to stdout), `restore [--force]` (from stdin). In Docker: `finances invite`. The CLI logs to stderr (`cli/log-to-stderr.ts` must stay its first import) so stdout only carries command output.
 - `npm test`: Vitest in every workspace. Web tests use React Testing Library in jsdom; `apps/web/test/setup.ts` forces the German locale. The API test app (`test/test-app.ts`) stores passwords in plain text instead of scrypt to keep tests fast.
 
