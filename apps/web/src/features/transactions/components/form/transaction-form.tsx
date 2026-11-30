@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useNavigate } from "@tanstack/react-router";
 import { DeleteButton } from "#/components/delete-button.tsx";
 import { TopAppBar } from "#/components/ui/top-app-bar.tsx";
 import { CategoryChips } from "#/features/transactions/components/form/category-chips.tsx";
@@ -27,12 +27,6 @@ interface TransactionFormProps {
      */
     canSplit?: boolean;
     relation?: TransactionFormRelation;
-
-    /**
-     * App bar actions before the delete action (the saved transaction's
-     * logo in the detail).
-     */
-    actions?: ReactNode;
 }
 
 /**
@@ -46,7 +40,6 @@ export function TransactionForm({
     title,
     canSplit = false,
     relation,
-    actions,
 }: TransactionFormProps) {
     const {
         amountInputRef,
@@ -74,23 +67,21 @@ export function TransactionForm({
         onKindChange,
         onCategorySelect,
     } = useTransactionForm({ initialValues, onSubmit, relation });
+    const navigate = useNavigate();
 
     return (
         <form onSubmit={handleFormSubmit} className={"flex min-h-dvh flex-col"}>
             <TopAppBar
                 title={title}
+                // Back to the list; it keeps its month and filters.
+                onClose={() => void navigate({ to: "/transactions" })}
                 actions={
-                    (actions != null || typeof onDelete === "function") && (
-                        <>
-                            {actions}
-                            {typeof onDelete === "function" && (
-                                <DeleteButton
-                                    title={m.transaction_delete_title()}
-                                    description={m.transaction_delete_description()}
-                                    onDelete={onDelete}
-                                />
-                            )}
-                        </>
+                    typeof onDelete === "function" && (
+                        <DeleteButton
+                            title={m.transaction_delete_title()}
+                            description={m.transaction_delete_description()}
+                            onDelete={onDelete}
+                        />
                     )
                 }
             />

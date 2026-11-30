@@ -6,6 +6,7 @@ import { useCategories } from "#/features/categories/category-queries.ts";
 import { cn } from "#/lib/cn.ts";
 import * as haptics from "#/lib/haptics.ts";
 import { useTransactionActions } from "#/features/transactions/components/list/use-transaction-actions.ts";
+import { BrandAvatarTarget } from "#/features/brands/brand-avatar-target.tsx";
 import { TransactionAvatar } from "#/features/transactions/components/list/transaction-avatar.tsx";
 import { TransactionListItemText } from "#/features/transactions/components/list/transaction-list-item-text.tsx";
 import { TransactionListItemAmount } from "#/features/transactions/components/list/transaction-list-item-amount.tsx";
@@ -92,7 +93,7 @@ export function TransactionListItem({
     const pointerTypeRef = useRef<string>(undefined);
 
     return (
-        <div className={"flex w-full items-center"}>
+        <div className={"relative flex w-full items-center"}>
             <ContextMenu
                 onOpenChange={(open) => {
                     if (open && pointerTypeRef.current === "touch") {
@@ -155,6 +156,10 @@ export function TransactionListItem({
                     />
                 </ContextMenuContent>
             </ContextMenu>
+            <BrandAvatarTarget
+                counterparty={transaction.counterparty}
+                compact={compact}
+            />
             <TransactionActionsButton
                 date={transaction.date}
                 getActions={getActions}

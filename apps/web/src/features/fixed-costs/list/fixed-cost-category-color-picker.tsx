@@ -15,7 +15,7 @@ import { RadioGroup, RadioGroupSwatch } from "#/components/ui/radio-group.tsx";
 import { useUpdateFixedCostCategory } from "#/features/fixed-costs/fixed-cost-queries.ts";
 import { useIsOnline } from "#/features/sync/connectivity.ts";
 import { OfflineHint } from "#/features/sync/offline-hint.tsx";
-import { useIsMediumWindow } from "#/hooks/use-is-medium-window.ts";
+import { useIsMediumWindow } from "#/hooks/use-window-size-class.ts";
 import { cn } from "#/lib/cn.ts";
 import { m } from "#/paraglide/messages.js";
 import { paletteFromHue, toneStyle } from "#/utils/color.ts";

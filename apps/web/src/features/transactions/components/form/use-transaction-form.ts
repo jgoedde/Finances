@@ -1,5 +1,4 @@
 import { type SubmitEvent, useRef, useState } from "react";
-import { useBlocker } from "@tanstack/react-router";
 import { isSameDay } from "date-fns";
 import type { TransactionKind } from "@finances/shared";
 import { confirmAction } from "#/components/confirm-dialog.tsx";
@@ -85,24 +84,6 @@ export function useTransactionForm({
 
     const kindLockHint = getKindLockHint(relation);
     const dateLockHint = getDateLockHint(relation);
-
-    // Values prefilled from a link don't count as changes.
-    const isDirty =
-        counterparty !== entry.initialCounterparty ||
-        amountStr !== initialAmountStr ||
-        chosenCategoryId !== initialValues.categoryId ||
-        chosenKind !== (predict ? undefined : initialValues.kind) ||
-        description !== initialValues.description ||
-        date.getTime() !== initialValues.date.getTime() ||
-        isExceptional !== initialValues.isExceptional ||
-        split.parts.length > 0;
-
-    // Asks before reloading or closing the tab with unsaved changes.
-    useBlocker({
-        shouldBlockFn: () => false,
-        enableBeforeUnload: isDirty,
-        disabled: !isDirty,
-    });
 
     function clearMissing(field: RequiredField) {
         setMissingFields((fields) => fields.filter((it) => it !== field));

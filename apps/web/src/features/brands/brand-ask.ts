@@ -51,7 +51,7 @@ export function useAskForBrand(): (counterparty: string) => Promise<void> {
 }
 
 /**
- * From the transaction's logo: looks up the counterparty's candidates and
+ * From a list row's avatar: looks up the counterparty's candidates and
  * opens the brand dialog to change its match. Online only.
  */
 export function useChangeBrand(): (counterparty: string) => void {

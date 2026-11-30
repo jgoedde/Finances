@@ -17,8 +17,6 @@ import {
 } from "#/features/transactions/pending-changes.ts";
 import { syncLaterHint } from "#/features/sync/connectivity.ts";
 import { apiErrorCode } from "#/api/api-errors.ts";
-import { useCategories } from "#/features/categories/category-queries.ts";
-import { BrandAvatarButton } from "#/features/brands/brand-avatar-button.tsx";
 import { m } from "#/paraglide/messages.js";
 
 export const Route = createFileRoute("/_authed/_shell/_transactions/edit/$id")({
@@ -71,7 +69,6 @@ function RouteComponent() {
     const saveTransaction = useSaveTransaction();
     const deleteWithUndo = useDeleteWithUndo();
     const queryClient = useQueryClient();
-    const categories = useCategories();
 
     const onTransactionFormSubmit = (updated: TransactionFormSubmitData) => {
         saveTransaction.mutate({
@@ -107,6 +104,9 @@ function RouteComponent() {
 
     return (
         <TransactionForm
+            // Picking another transaction in the list beside the form keeps
+            // this route mounted; a new key starts the form from its values.
+            key={transaction.id}
             initialValues={{
                 predict: false,
                 isExceptional: transaction.exceptional,
@@ -121,14 +121,6 @@ function RouteComponent() {
             onSubmit={onTransactionFormSubmit}
             title={m.transaction_edit()}
             relation={findTransactionFormRelation(queryClient, transaction)}
-            actions={
-                <BrandAvatarButton
-                    counterparty={transaction.counterparty}
-                    category={categories.find(
-                        (category) => category.id === transaction.categoryId,
-                    )}
-                />
-            }
         />
     );
 }
