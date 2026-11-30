@@ -2227,7 +2227,7 @@ export const transaction_date_yesterday: ((inputs?: Transaction_Date_YesterdayIn
 /**
 * | output |
 * | --- |
-* | "This can't be undone. The transaction will be removed from the history." |
+* | "The transaction will be removed from the history." |
 *
 */
 export const transaction_delete_description: ((inputs?: Transaction_Delete_DescriptionInputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Transaction_Delete_DescriptionInputs, { locale?: "en" | "de" }, {}>;
