@@ -42,8 +42,9 @@ export function useCounterpartyEntry({
         learnedCounterparty !== undefined ? rawCounterparty : undefined,
     );
     const [isMatchDismissed, setIsMatchDismissed] = useState(false);
-    const initialCounterparty = learnedCounterparty ?? rawCounterparty;
-    const [counterparty, setCounterparty] = useState(initialCounterparty);
+    const [counterparty, setCounterparty] = useState(
+        learnedCounterparty ?? rawCounterparty,
+    );
     const [shouldShowSuggestions, setShouldShowSuggestions] = useState(predict);
 
     const known = predict
@@ -90,7 +91,6 @@ export function useCounterpartyEntry({
 
     return {
         counterparty,
-        initialCounterparty,
         counterparties,
         known,
         match,
