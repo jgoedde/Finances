@@ -191,20 +191,40 @@ describe("asking for a brand", { timeout: 15_000 }, () => {
         );
     });
 
-    it("opens the dialog from the transaction's logo", async () => {
-        const requested = renderApp("/edit/run", api);
+    it("opens the dialog from a list row's avatar without opening the form", async () => {
+        const requested = renderApp("/transactions?month=2026-11", api);
 
-        fireEvent.click(
-            await screen.findByRole(
-                "button",
-                { name: /Logo für „Rewe“/ },
-                { timeout: 10_000 },
-            ),
+        // The fake API answers every month with the run.
+        const [avatar] = await screen.findAllByRole(
+            "button",
+            { name: /Logo für „Rewe“/ },
+            { timeout: 10_000 },
         );
+        fireEvent.click(avatar!);
 
         expect(
             await screen.findByRole("dialog", { name: /Rewe/ }),
         ).toBeInTheDocument();
         expect(requested).toContain("/api/brands/lookup");
+        expect(
+            screen.queryByRole("button", { name: "Speichern" }),
+        ).not.toBeInTheDocument();
+    });
+
+    it("leaves a list row's avatar to the row offline", async () => {
+        renderApp("/transactions?month=2026-11", api);
+        await screen.findAllByRole(
+            "button",
+            { name: /Logo für „Rewe“/ },
+            { timeout: 10_000 },
+        );
+
+        onlineManager.setOnline(false);
+
+        await waitFor(() =>
+            expect(
+                screen.queryByRole("button", { name: /Logo für „Rewe“/ }),
+            ).not.toBeInTheDocument(),
+        );
     });
 });

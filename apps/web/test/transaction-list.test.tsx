@@ -163,8 +163,9 @@ async function renderApp(
 }
 
 function row(main: HTMLElement, counterparty: string) {
+    // Not the brand button over the row's avatar.
     return within(main).findByRole("button", {
-        name: new RegExp(counterparty),
+        name: new RegExp(`^(?!Logo für).*${counterparty}`),
     });
 }
 
