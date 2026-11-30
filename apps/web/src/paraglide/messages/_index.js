@@ -4810,7 +4810,7 @@ export const transaction_date_yesterday = /** @type {((inputs?: Transaction_Date
 /**
 * | output |
 * | --- |
-* | "This can't be undone. The transaction will be removed from the history." |
+* | "The transaction will be removed from the history." |
 *
 * @param {Transaction_Delete_DescriptionInputs} inputs
 * @param {{ locale?: "en" | "de" }} options

@@ -1649,7 +1649,7 @@ export const transaction_date_yesterday = /** @type {(inputs: Transaction_Date_Y
 };
 
 export const transaction_delete_description = /** @type {(inputs: Transaction_Delete_DescriptionInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`This can't be undone. The transaction will be removed from the history.`)
+	return /** @type {LocalizedString} */ (`The transaction will be removed from the history.`)
 };
 
 export const transaction_delete_title = /** @type {(inputs: Transaction_Delete_TitleInputs) => LocalizedString} */ () => {

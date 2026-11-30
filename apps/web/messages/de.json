@@ -206,7 +206,7 @@
     "transaction_income_deleted": "Die Einnahme wurde gelöscht.",
     "transaction_not_found": "Geldbewegung nicht gefunden.",
     "transaction_delete_title": "Buchung löschen?",
-    "transaction_delete_description": "Diese Aktion kann nicht rückgängig gemacht werden. Die Buchung wird aus der Historie gelöscht.",
+    "transaction_delete_description": "Die Buchung wird aus der Historie entfernt.",
     "transaction_amount": "Preis",
     "transaction_description": "Beschreibung",
     "transaction_exceptional": "Außerordentlich",

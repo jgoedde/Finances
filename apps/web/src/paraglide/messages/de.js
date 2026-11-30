@@ -1649,7 +1649,7 @@ export const transaction_date_yesterday = /** @type {(inputs: Transaction_Date_Y
 };
 
 export const transaction_delete_description = /** @type {(inputs: Transaction_Delete_DescriptionInputs) => LocalizedString} */ () => {
-	return /** @type {LocalizedString} */ (`Diese Aktion kann nicht rückgängig gemacht werden. Die Buchung wird aus der Historie gelöscht.`)
+	return /** @type {LocalizedString} */ (`Die Buchung wird aus der Historie entfernt.`)
 };
 
 export const transaction_delete_title = /** @type {(inputs: Transaction_Delete_TitleInputs) => LocalizedString} */ () => {

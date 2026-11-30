@@ -206,7 +206,7 @@
     "transaction_income_deleted": "The income was deleted.",
     "transaction_not_found": "Transaction not found.",
     "transaction_delete_title": "Delete transaction?",
-    "transaction_delete_description": "This can't be undone. The transaction will be removed from the history.",
+    "transaction_delete_description": "The transaction will be removed from the history.",
     "transaction_amount": "Amount",
     "transaction_description": "Description",
     "transaction_exceptional": "Exceptional",
