@@ -18,11 +18,13 @@ server.
     - [Transactions](#transactions)
     - [Fixed costs](#fixed-costs)
     - [Search](#search)
+    - [Brand logos](#brand-logos)
     - [Categories and settings](#categories-and-settings)
     - [Offline and installable](#offline-and-installable)
 - [Self-hosting with Docker](#self-hosting-with-docker)
     - [Users](#users)
     - [Backup and restore](#backup-and-restore)
+    - [Enabling brand logos](#enabling-brand-logos)
     - [Build from source](#build-from-source)
 - [Configuration](#configuration)
 - [Tech stack](#tech-stack)
@@ -107,6 +109,17 @@ Search all transactions by counterparty or description, across months.
     <img src="docs/screenshots/05a-search.png" width="260" alt="Search results" />
 </p>
 
+### Brand logos
+
+Transactions can show the logo of their counterparty's brand, such as a supermarket chain, in place of the category
+icon, with the category kept as a small badge. A counterparty that clearly matches one brand gets its logo right away;
+one that matches none, such as a friend, keeps the category icon. When the match is uncertain, the app asks once after
+saving which logo fits, or whether the counterparty has none. The choice counts for every transaction with that
+counterparty and can be changed from the transaction's detail. Logos keep showing offline.
+
+Brand logos are off by default: the operator has to [enable them](#enabling-brand-logos), and each user switches them
+on in the settings.
+
 ### Categories and settings
 
 Categories with their own icon and color, separately for expenses and income. In the settings you choose the
@@ -150,6 +163,9 @@ services:
             # TRUSTED_ORIGINS: http://192.168.1.10:3000
             # Optional: trace, debug, info (default), warn, error, fatal or silent.
             # LOG_LEVEL: info
+            # Optional: logo.dev keys for brand logos (see "Enabling brand logos").
+            # LOGO_DEV_SECRET_KEY: sk_...
+            # LOGO_DEV_PUBLISHABLE_KEY: pk_...
         volumes:
             - ./data:/data
         restart: unless-stopped
@@ -202,6 +218,26 @@ docker compose run --rm -T finances finances restore < backup.db
 docker compose up -d
 ```
 
+### Enabling brand logos
+
+[Brand logos](#brand-logos) come from [logo.dev](https://logo.dev). Finding a brand means sending a counterparty name to
+logo.dev, so the feature needs three opt-ins:
+
+1. You, the operator, create a logo.dev account and set both keys, `LOGO_DEV_SECRET_KEY` and
+   `LOGO_DEV_PUBLISHABLE_KEY` (see [Configuration](#configuration)). Without them the feature stays invisible.
+2. An admin enables brand logos for the instance in the settings. It is off by default.
+3. Each user switches them on in their own settings. Only then are their counterparty names sent.
+
+The server searches brands and downloads logos with the secret key, so logo.dev never sees the user's IP address; the
+browser only loads the candidate logos it offers to pick from, with the publishable key. Every user's matches are their
+own and are never shared with other users. Turning the feature off at any of the three levels stops all lookups but
+keeps the matches.
+
+Logos and cached searches are stored in `LOGO_DIR` (by default `logos` next to the database, so inside the volume).
+`backup` doesn't include them; missing logos are downloaded again when needed. A logo download costs 2 logo.dev credits
+and the free plan has 500 a month, so roughly 250 different brands; logos are only downloaded the first time a matched
+brand is shown, and a used-up balance just means "not yet".
+
 ### Build from source
 
 ```bash
@@ -210,8 +246,8 @@ docker build -t finances .
 
 ## Configuration
 
-In Docker, set the variables under `environment` in `compose.yaml`; for development, copy `apps/api/.env.example` to
-`apps/api/.env`.
+In Docker, set the variables under `environment` in `compose.yaml`; for development, copy `.env.example` to `.env` in
+the repo root. Relative paths in it resolve against `apps/api`, where the API runs.
 
 | Variable                            | Required | Default                      | Description                                                                                                                                                                                                                                          |
 | ----------------------------------- | -------- | ---------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
