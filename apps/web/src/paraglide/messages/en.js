@@ -24,6 +24,9 @@
 /** @typedef {{}} Action_Sign_OutInputs */
 /** @typedef {{}} Action_UndoInputs */
 /** @typedef {{}} Action_UpdateInputs */
+/** @typedef {{}} Admin_Brand_Logos_DescriptionInputs */
+/** @typedef {{}} Admin_Brand_Logos_FailedInputs */
+/** @typedef {{}} Admin_Brand_Logos_TitleInputs */
 /** @typedef {{}} Admin_Default_Categories_DescriptionInputs */
 /** @typedef {{}} Admin_Default_Categories_HintInputs */
 /** @typedef {{}} Admin_Default_Categories_OpenInputs */
@@ -34,6 +37,9 @@
 /** @typedef {{}} Amount_Sparkline_Since_StartInputs */
 /** @typedef {{}} Amount_Sparkline_UpcomingInputs */
 /** @typedef {{}} Api_Error_Account_Not_EmptyInputs */
+/** @typedef {{}} Api_Error_Brand_Logos_DisabledInputs */
+/** @typedef {{}} Api_Error_Brand_Logos_UnavailableInputs */
+/** @typedef {{}} Api_Error_Brand_Lookup_UnavailableInputs */
 /** @typedef {{}} Api_Error_Category_In_UseInputs */
 /** @typedef {{}} Api_Error_Category_Kind_MismatchInputs */
 /** @typedef {{}} Api_Error_Category_Name_TakenInputs */
@@ -47,6 +53,7 @@
 /** @typedef {{}} Api_Error_Not_FoundInputs */
 /** @typedef {{}} Api_Error_Price_Change_Out_Of_RangeInputs */
 /** @typedef {{}} Api_Error_UnauthorizedInputs */
+/** @typedef {{}} Api_Error_Unknown_BrandInputs */
 /** @typedef {{}} Api_Error_Unknown_CategoryInputs */
 /** @typedef {{}} Api_Error_Unknown_UserInputs */
 /** @typedef {{}} Api_Error_Username_RequiredInputs */
@@ -54,6 +61,14 @@
 /** @typedef {{}} App_NameInputs */
 /** @typedef {{}} Auth_PasswordInputs */
 /** @typedef {{}} Auth_UsernameInputs */
+/** @typedef {{}} Brand_AttributionInputs */
+/** @typedef {{ counterparty: NonNullable<unknown> }} Brand_ChangeInputs */
+/** @typedef {{ counterparty: NonNullable<unknown> }} Brand_Dialog_DescriptionInputs */
+/** @typedef {{ counterparty: NonNullable<unknown> }} Brand_Dialog_TitleInputs */
+/** @typedef {{}} Brand_LaterInputs */
+/** @typedef {{}} Brand_Match_FailedInputs */
+/** @typedef {{ count: NonNullable<unknown> }} Brand_More_MatchesInputs */
+/** @typedef {{}} Brand_No_LogoInputs */
 /** @typedef {{}} Categories_OfflineInputs */
 /** @typedef {{}} Categories_Tab_ExpenseInputs */
 /** @typedef {{}} Categories_Tab_IncomeInputs */
@@ -232,6 +247,9 @@
 /** @typedef {{}} Search_No_Results_HintInputs */
 /** @typedef {{}} Search_OfflineInputs */
 /** @typedef {{}} Search_PlaceholderInputs */
+/** @typedef {{}} Settings_Brand_LogosInputs */
+/** @typedef {{}} Settings_Brand_Logos_DescriptionInputs */
+/** @typedef {{}} Settings_Brand_Logos_FailedInputs */
 /** @typedef {{}} Settings_Categories_DescriptionInputs */
 /** @typedef {{}} Settings_Categories_OpenInputs */
 /** @typedef {{}} Settings_Export_DescriptionInputs */
@@ -440,6 +458,18 @@ export const action_update = /** @type {(inputs: Action_UpdateInputs) => Localiz
 	return /** @type {LocalizedString} */ (`Update`)
 };
 
+export const admin_brand_logos_description = /** @type {(inputs: Admin_Brand_Logos_DescriptionInputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Lets users opt in to logos from Logo.dev next to their transactions. Each user decides for themselves.`)
+};
+
+export const admin_brand_logos_failed = /** @type {(inputs: Admin_Brand_Logos_FailedInputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Couldn't change brand logos for the instance.`)
+};
+
+export const admin_brand_logos_title = /** @type {(inputs: Admin_Brand_Logos_TitleInputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Brand logos`)
+};
+
 export const admin_default_categories_description = /** @type {(inputs: Admin_Default_Categories_DescriptionInputs) => LocalizedString} */ () => {
 	return /** @type {LocalizedString} */ (`Choose the categories every new user starts with.`)
 };
@@ -478,6 +508,18 @@ export const amount_sparkline_upcoming = /** @type {(inputs: Amount_Sparkline_Up
 
 export const api_error_account_not_empty = /** @type {(inputs: Api_Error_Account_Not_EmptyInputs) => LocalizedString} */ () => {
 	return /** @type {LocalizedString} */ (`Your account already contains data.`)
+};
+
+export const api_error_brand_logos_disabled = /** @type {(inputs: Api_Error_Brand_Logos_DisabledInputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Brand logos are switched off for this instance.`)
+};
+
+export const api_error_brand_logos_unavailable = /** @type {(inputs: Api_Error_Brand_Logos_UnavailableInputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Brand logos need the logo.dev keys on the server.`)
+};
+
+export const api_error_brand_lookup_unavailable = /** @type {(inputs: Api_Error_Brand_Lookup_UnavailableInputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Logo.dev can't be reached right now. Try again later.`)
 };
 
 export const api_error_category_in_use = /** @type {(inputs: Api_Error_Category_In_UseInputs) => LocalizedString} */ () => {
@@ -532,6 +574,10 @@ export const api_error_unauthorized = /** @type {(inputs: Api_Error_Unauthorized
 	return /** @type {LocalizedString} */ (`Please sign in again.`)
 };
 
+export const api_error_unknown_brand = /** @type {(inputs: Api_Error_Unknown_BrandInputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`That brand isn't one of the matches for this name.`)
+};
+
 export const api_error_unknown_category = /** @type {(inputs: Api_Error_Unknown_CategoryInputs) => LocalizedString} */ () => {
 	return /** @type {LocalizedString} */ (`The category no longer exists.`)
 };
@@ -558,6 +604,38 @@ export const auth_password = /** @type {(inputs: Auth_PasswordInputs) => Localiz
 
 export const auth_username = /** @type {(inputs: Auth_UsernameInputs) => LocalizedString} */ () => {
 	return /** @type {LocalizedString} */ (`Username`)
+};
+
+export const brand_attribution = /** @type {(inputs: Brand_AttributionInputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Logos provided by Logo.dev`)
+};
+
+export const brand_change = /** @type {(inputs: Brand_ChangeInputs) => LocalizedString} */ (i) => {
+	return /** @type {LocalizedString} */ (`Change the logo for “${i?.counterparty}”`)
+};
+
+export const brand_dialog_description = /** @type {(inputs: Brand_Dialog_DescriptionInputs) => LocalizedString} */ (i) => {
+	return /** @type {LocalizedString} */ (`Applies to every transaction with “${i?.counterparty}”. You can change it with the logo in the transaction.`)
+};
+
+export const brand_dialog_title = /** @type {(inputs: Brand_Dialog_TitleInputs) => LocalizedString} */ (i) => {
+	return /** @type {LocalizedString} */ (`Which logo fits “${i?.counterparty}”?`)
+};
+
+export const brand_later = /** @type {(inputs: Brand_LaterInputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Later`)
+};
+
+export const brand_match_failed = /** @type {(inputs: Brand_Match_FailedInputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Couldn't save the logo.`)
+};
+
+export const brand_more_matches = /** @type {(inputs: Brand_More_MatchesInputs) => LocalizedString} */ (i) => {
+	return /** @type {LocalizedString} */ (`More matches (${i?.count})`)
+};
+
+export const brand_no_logo = /** @type {(inputs: Brand_No_LogoInputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`No logo`)
 };
 
 export const categories_offline = /** @type {(inputs: Categories_OfflineInputs) => LocalizedString} */ () => {
@@ -1279,6 +1357,18 @@ export const search_offline = /** @type {(inputs: Search_OfflineInputs) => Local
 
 export const search_placeholder = /** @type {(inputs: Search_PlaceholderInputs) => LocalizedString} */ () => {
 	return /** @type {LocalizedString} */ (`Search transactions`)
+};
+
+export const settings_brand_logos = /** @type {(inputs: Settings_Brand_LogosInputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Brand logos`)
+};
+
+export const settings_brand_logos_description = /** @type {(inputs: Settings_Brand_Logos_DescriptionInputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Shows the logo of the shop or brand next to a transaction. To find it, the server sends the names of where you spend or get money to Logo.dev, never amounts or dates.`)
+};
+
+export const settings_brand_logos_failed = /** @type {(inputs: Settings_Brand_Logos_FailedInputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`Couldn't change the brand logo setting.`)
 };
 
 export const settings_categories_description = /** @type {(inputs: Settings_Categories_DescriptionInputs) => LocalizedString} */ () => {

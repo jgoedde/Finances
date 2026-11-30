@@ -265,6 +265,97 @@ describe("transaction list", () => {
     });
 });
 
+describe("brand logos", () => {
+    const logosOn = {
+        available: true,
+        instanceEnabled: true,
+        userEnabled: true,
+        backfillRunning: false,
+    };
+    const lidl = expense("lidl", { counterparty: "  LIDL ", amount: 8 });
+
+    function brandApi(status: object) {
+        return {
+            "/api/brands/status": status,
+            "/api/brands/matches": [
+                {
+                    counterpartyKey: "lidl",
+                    brand: { name: "Lidl", domain: "lidl.de" },
+                    logoStored: true,
+                },
+                { counterpartyKey: "bäcker", brand: null, logoStored: false },
+            ],
+        };
+    }
+
+    it("shows a matched counterparty's logo with its category as a badge", async () => {
+        const { main } = await renderApp("/transactions?month=2026-10", {
+            transactions: [lidl],
+            api: brandApi(logosOn),
+        });
+
+        const lidlRow = await row(main, "LIDL");
+        const logo = await within(lidlRow).findByRole("img", { name: "Lidl" });
+        expect(logo).toHaveAttribute("src", "/api/brands/logos/lidl.de");
+        expect(
+            within(lidlRow).getByRole("img", { name: "Restaurant" }),
+        ).toBeInTheDocument();
+    });
+
+    it("shows the category icon for a counterparty without a brand", async () => {
+        const { main } = await renderApp("/transactions?month=2026-10", {
+            transactions: [bakery, lidl],
+            api: brandApi(logosOn),
+        });
+
+        await within(await row(main, "LIDL")).findByRole("img", {
+            name: "Lidl",
+        });
+        const bakeryRow = await row(main, "Bäcker");
+        expect(within(bakeryRow).queryByRole("img")).toBeNull();
+    });
+
+    it("shows the category icon when the user turned logos off", async () => {
+        const { main } = await renderApp("/transactions?month=2026-10", {
+            transactions: [lidl],
+            api: brandApi({ ...logosOn, userEnabled: false }),
+        });
+
+        const lidlRow = await row(main, "LIDL");
+        await act(() => new Promise((resolve) => setTimeout(resolve, 50)));
+        expect(within(lidlRow).queryByRole("img")).toBeNull();
+    });
+
+    it("falls back to the category icon when the logo fails to load", async () => {
+        const { main } = await renderApp("/transactions?month=2026-10", {
+            transactions: [lidl],
+            api: brandApi(logosOn),
+        });
+
+        const lidlRow = await row(main, "LIDL");
+        const logo = await within(lidlRow).findByRole("img", { name: "Lidl" });
+        fireEvent.error(logo);
+
+        expect(within(lidlRow).queryByRole("img")).toBeNull();
+    });
+
+    it("shows logos in the search results", async () => {
+        const { main } = await renderApp("/transactions?q=lidl", {
+            search: {
+                q: "lidl",
+                page: { items: [lidl], nextCursor: null, mainExpenses: [] },
+            },
+            api: brandApi(logosOn),
+        });
+
+        expect(
+            await within(await row(main, "LIDL")).findByRole("img", {
+                name: "Lidl",
+            }),
+        ).toBeInTheDocument();
+    });
+});
+
 describe("pending changes", () => {
     it("turn the attached expenses of a deleted main expense into regular rows", async () => {
         const { main, queue } = await renderApp("/transactions?month=2026-10", {

@@ -34,3 +34,6 @@ dev-dist
 
 # Test coverage
 coverage
+
+# logos cached using default dir when developing
+apps/api/logos/**

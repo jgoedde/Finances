@@ -3,6 +3,7 @@ import Shapes from "~icons/material-symbols/category-outline-rounded";
 import { Button } from "#/components/ui/button.tsx";
 import { Card } from "#/components/ui/card.tsx";
 import { TopAppBar } from "#/components/ui/top-app-bar.tsx";
+import { InstanceBrandLogosCard } from "#/features/brands/instance-brand-logos-card.tsx";
 import { m } from "#/paraglide/messages.js";
 
 export const Route = createFileRoute("/_authed/_shell/admin/")({
@@ -16,7 +17,11 @@ function RouteComponent() {
     return (
         <div className="flex min-h-dvh flex-col">
             <TopAppBar title={m.admin_title()} />
-            <main className={"mx-auto w-full max-w-md p-4 md:max-w-4xl"}>
+            <main
+                className={
+                    "mx-auto flex w-full max-w-md flex-col gap-4 p-4 md:max-w-4xl"
+                }
+            >
                 <Card className={"gap-3 p-4 md:max-w-md"}>
                     <h2 className="font-brand text-title-large">
                         {m.admin_default_categories_title()}
@@ -35,6 +40,7 @@ function RouteComponent() {
                         </Link>
                     </Button>
                 </Card>
+                <InstanceBrandLogosCard />
             </main>
         </div>
     );

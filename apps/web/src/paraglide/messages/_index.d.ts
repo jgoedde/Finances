@@ -170,6 +170,27 @@ export const action_update: ((inputs?: Action_UpdateInputs, options?: { locale?:
 /**
 * | output |
 * | --- |
+* | "Lets users opt in to logos from Logo.dev next to their transactions. Each user decides for themselves." |
+*
+*/
+export const admin_brand_logos_description: ((inputs?: Admin_Brand_Logos_DescriptionInputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Admin_Brand_Logos_DescriptionInputs, { locale?: "en" | "de" }, {}>;
+/**
+* | output |
+* | --- |
+* | "Couldn't change brand logos for the instance." |
+*
+*/
+export const admin_brand_logos_failed: ((inputs?: Admin_Brand_Logos_FailedInputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Admin_Brand_Logos_FailedInputs, { locale?: "en" | "de" }, {}>;
+/**
+* | output |
+* | --- |
+* | "Brand logos" |
+*
+*/
+export const admin_brand_logos_title: ((inputs?: Admin_Brand_Logos_TitleInputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Admin_Brand_Logos_TitleInputs, { locale?: "en" | "de" }, {}>;
+/**
+* | output |
+* | --- |
 * | "Choose the categories every new user starts with." |
 *
 */
@@ -237,6 +258,27 @@ export const amount_sparkline_upcoming: ((inputs?: Amount_Sparkline_UpcomingInpu
 *
 */
 export const api_error_account_not_empty: ((inputs?: Api_Error_Account_Not_EmptyInputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Api_Error_Account_Not_EmptyInputs, { locale?: "en" | "de" }, {}>;
+/**
+* | output |
+* | --- |
+* | "Brand logos are switched off for this instance." |
+*
+*/
+export const api_error_brand_logos_disabled: ((inputs?: Api_Error_Brand_Logos_DisabledInputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Api_Error_Brand_Logos_DisabledInputs, { locale?: "en" | "de" }, {}>;
+/**
+* | output |
+* | --- |
+* | "Brand logos need the logo.dev keys on the server." |
+*
+*/
+export const api_error_brand_logos_unavailable: ((inputs?: Api_Error_Brand_Logos_UnavailableInputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Api_Error_Brand_Logos_UnavailableInputs, { locale?: "en" | "de" }, {}>;
+/**
+* | output |
+* | --- |
+* | "Logo.dev can't be reached right now. Try again later." |
+*
+*/
+export const api_error_brand_lookup_unavailable: ((inputs?: Api_Error_Brand_Lookup_UnavailableInputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Api_Error_Brand_Lookup_UnavailableInputs, { locale?: "en" | "de" }, {}>;
 /**
 * | output |
 * | --- |
@@ -331,6 +373,13 @@ export const api_error_unauthorized: ((inputs?: Api_Error_UnauthorizedInputs, op
 /**
 * | output |
 * | --- |
+* | "That brand isn't one of the matches for this name." |
+*
+*/
+export const api_error_unknown_brand: ((inputs?: Api_Error_Unknown_BrandInputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Api_Error_Unknown_BrandInputs, { locale?: "en" | "de" }, {}>;
+/**
+* | output |
+* | --- |
 * | "The category no longer exists." |
 *
 */
@@ -377,6 +426,62 @@ export const auth_password: ((inputs?: Auth_PasswordInputs, options?: { locale?:
 *
 */
 export const auth_username: ((inputs?: Auth_UsernameInputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Auth_UsernameInputs, { locale?: "en" | "de" }, {}>;
+/**
+* | output |
+* | --- |
+* | "Logos provided by Logo.dev" |
+*
+*/
+export const brand_attribution: ((inputs?: Brand_AttributionInputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Brand_AttributionInputs, { locale?: "en" | "de" }, {}>;
+/**
+* | output |
+* | --- |
+* | "Change the logo for “{counterparty}”" |
+*
+*/
+export const brand_change: ((inputs: Brand_ChangeInputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Brand_ChangeInputs, { locale?: "en" | "de" }, {}>;
+/**
+* | output |
+* | --- |
+* | "Applies to every transaction with “{counterparty}”. You can change it with the logo in the transaction." |
+*
+*/
+export const brand_dialog_description: ((inputs: Brand_Dialog_DescriptionInputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Brand_Dialog_DescriptionInputs, { locale?: "en" | "de" }, {}>;
+/**
+* | output |
+* | --- |
+* | "Which logo fits “{counterparty}”?" |
+*
+*/
+export const brand_dialog_title: ((inputs: Brand_Dialog_TitleInputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Brand_Dialog_TitleInputs, { locale?: "en" | "de" }, {}>;
+/**
+* | output |
+* | --- |
+* | "Later" |
+*
+*/
+export const brand_later: ((inputs?: Brand_LaterInputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Brand_LaterInputs, { locale?: "en" | "de" }, {}>;
+/**
+* | output |
+* | --- |
+* | "Couldn't save the logo." |
+*
+*/
+export const brand_match_failed: ((inputs?: Brand_Match_FailedInputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Brand_Match_FailedInputs, { locale?: "en" | "de" }, {}>;
+/**
+* | output |
+* | --- |
+* | "More matches ({count})" |
+*
+*/
+export const brand_more_matches: ((inputs: Brand_More_MatchesInputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Brand_More_MatchesInputs, { locale?: "en" | "de" }, {}>;
+/**
+* | output |
+* | --- |
+* | "No logo" |
+*
+*/
+export const brand_no_logo: ((inputs?: Brand_No_LogoInputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Brand_No_LogoInputs, { locale?: "en" | "de" }, {}>;
 /**
 * | output |
 * | --- |
@@ -1629,6 +1734,27 @@ export const search_placeholder: ((inputs?: Search_PlaceholderInputs, options?: 
 /**
 * | output |
 * | --- |
+* | "Brand logos" |
+*
+*/
+export const settings_brand_logos: ((inputs?: Settings_Brand_LogosInputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Settings_Brand_LogosInputs, { locale?: "en" | "de" }, {}>;
+/**
+* | output |
+* | --- |
+* | "Shows the logo of the shop or brand next to a transaction. To find it, the server sends the names of where you spend or get money to Logo.dev, never amounts ..." |
+*
+*/
+export const settings_brand_logos_description: ((inputs?: Settings_Brand_Logos_DescriptionInputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Settings_Brand_Logos_DescriptionInputs, { locale?: "en" | "de" }, {}>;
+/**
+* | output |
+* | --- |
+* | "Couldn't change the brand logo setting." |
+*
+*/
+export const settings_brand_logos_failed: ((inputs?: Settings_Brand_Logos_FailedInputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Settings_Brand_Logos_FailedInputs, { locale?: "en" | "de" }, {}>;
+/**
+* | output |
+* | --- |
 * | "Create categories, rename them or change their color and icon." |
 *
 */
@@ -2418,6 +2544,9 @@ export type Action_Sign_InInputs = {};
 export type Action_Sign_OutInputs = {};
 export type Action_UndoInputs = {};
 export type Action_UpdateInputs = {};
+export type Admin_Brand_Logos_DescriptionInputs = {};
+export type Admin_Brand_Logos_FailedInputs = {};
+export type Admin_Brand_Logos_TitleInputs = {};
 export type Admin_Default_Categories_DescriptionInputs = {};
 export type Admin_Default_Categories_HintInputs = {};
 export type Admin_Default_Categories_OpenInputs = {};
@@ -2428,6 +2557,9 @@ export type Amount_Sparkline_SinceInputs = { date: NonNullable<unknown> };
 export type Amount_Sparkline_Since_StartInputs = {};
 export type Amount_Sparkline_UpcomingInputs = {};
 export type Api_Error_Account_Not_EmptyInputs = {};
+export type Api_Error_Brand_Logos_DisabledInputs = {};
+export type Api_Error_Brand_Logos_UnavailableInputs = {};
+export type Api_Error_Brand_Lookup_UnavailableInputs = {};
 export type Api_Error_Category_In_UseInputs = {};
 export type Api_Error_Category_Kind_MismatchInputs = {};
 export type Api_Error_Category_Name_TakenInputs = {};
@@ -2441,6 +2573,7 @@ export type Api_Error_Main_Expense_KindInputs = {};
 export type Api_Error_Not_FoundInputs = {};
 export type Api_Error_Price_Change_Out_Of_RangeInputs = {};
 export type Api_Error_UnauthorizedInputs = {};
+export type Api_Error_Unknown_BrandInputs = {};
 export type Api_Error_Unknown_CategoryInputs = {};
 export type Api_Error_Unknown_UserInputs = {};
 export type Api_Error_Username_RequiredInputs = {};
@@ -2448,6 +2581,14 @@ export type Api_Error_Username_TakenInputs = {};
 export type App_NameInputs = {};
 export type Auth_PasswordInputs = {};
 export type Auth_UsernameInputs = {};
+export type Brand_AttributionInputs = {};
+export type Brand_ChangeInputs = { counterparty: NonNullable<unknown> };
+export type Brand_Dialog_DescriptionInputs = { counterparty: NonNullable<unknown> };
+export type Brand_Dialog_TitleInputs = { counterparty: NonNullable<unknown> };
+export type Brand_LaterInputs = {};
+export type Brand_Match_FailedInputs = {};
+export type Brand_More_MatchesInputs = { count: NonNullable<unknown> };
+export type Brand_No_LogoInputs = {};
 export type Categories_OfflineInputs = {};
 export type Categories_Tab_ExpenseInputs = {};
 export type Categories_Tab_IncomeInputs = {};
@@ -2626,6 +2767,9 @@ export type Search_No_ResultsInputs = {};
 export type Search_No_Results_HintInputs = {};
 export type Search_OfflineInputs = {};
 export type Search_PlaceholderInputs = {};
+export type Settings_Brand_LogosInputs = {};
+export type Settings_Brand_Logos_DescriptionInputs = {};
+export type Settings_Brand_Logos_FailedInputs = {};
 export type Settings_Categories_DescriptionInputs = {};
 export type Settings_Categories_OpenInputs = {};
 export type Settings_Export_DescriptionInputs = {};

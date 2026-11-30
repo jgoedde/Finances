@@ -134,6 +134,32 @@ export interface UserTable {
     createdAt: string;
 }
 
+/**
+ * Instance-wide settings, maintained by admins: exactly one row (`id` 1).
+ */
+export interface InstanceSettingsTable {
+    id: 1;
+    brand_logos_enabled: 0 | 1;
+}
+
+/**
+ * At most one row per user; a missing row means the defaults (all off).
+ */
+export interface UserSettingsTable {
+    user_id: string;
+    brand_logos: 0 | 1;
+}
+
+/**
+ * A user's brand per counterparty; both brand columns `null` for "no brand".
+ */
+export interface BrandMatchesTable {
+    user_id: string;
+    counterparty_key: string;
+    brand_domain: string | null;
+    brand_name: string | null;
+}
+
 export interface Database {
     categories: CategoriesTable;
     default_categories: DefaultCategoriesTable;
@@ -143,6 +169,9 @@ export interface Database {
     fixed_costs: FixedCostsTable;
     fixed_cost_price_changes: FixedCostPriceChangesTable;
     invites: InvitesTable;
+    instance_settings: InstanceSettingsTable;
+    user_settings: UserSettingsTable;
+    brand_matches: BrandMatchesTable;
 
     /**
      * Read-only view of the better-auth user table.

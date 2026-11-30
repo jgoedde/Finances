@@ -130,6 +130,7 @@ export function TransactionListItem({
                     >
                         <TransactionAvatar
                             category={category}
+                            counterparty={transaction.counterparty}
                             compact={compact}
                         />
                         <TransactionListItemText

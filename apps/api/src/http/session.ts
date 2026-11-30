@@ -1,7 +1,9 @@
 import { createMiddleware } from "hono/factory";
 import type { Auth } from "../auth/auth.ts";
 import type { DB } from "../db/database.ts";
+import type { Brands } from "#/features/brands/brand-logos.ts";
 import { apiError } from "./api-error.ts";
+import type { RunInBackground } from "#/http/background.ts";
 
 export interface AppEnv {
     Variables: {
@@ -14,6 +16,17 @@ export interface AppEnv {
          * Set for every request by `createApp`.
          */
         auth: Auth;
+
+        /**
+         * Set for every request by `createApp`; `null` without a brand
+         * provider (no logo.dev key).
+         */
+        brands: Brands | null;
+
+        /**
+         * Set for every request by `createApp`.
+         */
+        runInBackground: RunInBackground;
 
         /**
          * Set by `requireUser`.

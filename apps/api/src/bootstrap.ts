@@ -36,6 +36,6 @@ export async function openMigratedDatabase() {
  * Opens and migrates the database, then creates the auth instance.
  */
 export async function bootstrap() {
-    const { db, authConfig } = await openMigratedDatabase();
-    return { db, auth: createAuth(db, authConfig) };
+    const { db, databasePath, authConfig } = await openMigratedDatabase();
+    return { db, databasePath, auth: createAuth(db, authConfig) };
 }

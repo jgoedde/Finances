@@ -44,6 +44,9 @@ export type ApiErrorCode =
 // missing or extra code fails the build.
 const MESSAGES = {
     account_not_empty: m.api_error_account_not_empty,
+    brand_logos_disabled: m.api_error_brand_logos_disabled,
+    brand_logos_unavailable: m.api_error_brand_logos_unavailable,
+    brand_lookup_unavailable: m.api_error_brand_lookup_unavailable,
     category_in_use: m.api_error_category_in_use,
     category_kind_mismatch: m.api_error_category_kind_mismatch,
     category_name_taken: m.api_error_category_name_taken,
@@ -57,6 +60,7 @@ const MESSAGES = {
     not_found: m.api_error_not_found,
     price_change_out_of_range: m.api_error_price_change_out_of_range,
     unauthorized: m.api_error_unauthorized,
+    unknown_brand: m.api_error_unknown_brand,
     unknown_category: m.api_error_unknown_category,
     unknown_user: m.api_error_unknown_user,
     username_required: m.api_error_username_required,
