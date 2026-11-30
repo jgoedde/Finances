@@ -17,7 +17,7 @@ import {
     type Editing,
 } from "#/features/categories/category-sheet.tsx";
 import { useIsOnline } from "#/features/sync/connectivity.ts";
-import { useIsMediumWindow } from "#/hooks/use-is-medium-window.ts";
+import { useIsMediumWindow } from "#/hooks/use-window-size-class.ts";
 import { cn } from "#/lib/cn.ts";
 import { m } from "#/paraglide/messages.js";
 

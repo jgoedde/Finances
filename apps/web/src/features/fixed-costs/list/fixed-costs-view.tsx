@@ -13,7 +13,7 @@ import { FixedCostTreemap } from "#/features/fixed-costs/breakdown/fixed-cost-tr
 import { useFixedCostCategoryGroups } from "#/features/fixed-costs/fixed-cost-queries.ts";
 import { FixedCostCategorySection } from "#/features/fixed-costs/list/fixed-cost-category-section.tsx";
 import { FixedCostsHero } from "#/features/fixed-costs/list/fixed-costs-hero.tsx";
-import { useIsMediumWindow } from "#/hooks/use-is-medium-window.ts";
+import { useIsMediumWindow } from "#/hooks/use-window-size-class.ts";
 import { m } from "#/paraglide/messages.js";
 import _ from "lodash";
 

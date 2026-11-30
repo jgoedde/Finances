@@ -1,3 +1,4 @@
+import { useNavigate } from "@tanstack/react-router";
 import { DeleteButton } from "#/components/delete-button.tsx";
 import { TopAppBar } from "#/components/ui/top-app-bar.tsx";
 import { CategoryChips } from "#/features/transactions/components/form/category-chips.tsx";
@@ -66,11 +67,14 @@ export function TransactionForm({
         onKindChange,
         onCategorySelect,
     } = useTransactionForm({ initialValues, onSubmit, relation });
+    const navigate = useNavigate();
 
     return (
         <form onSubmit={handleFormSubmit} className={"flex min-h-dvh flex-col"}>
             <TopAppBar
                 title={title}
+                // Back to the list; it keeps its month and filters.
+                onClose={() => void navigate({ to: "/transactions" })}
                 actions={
                     typeof onDelete === "function" && (
                         <DeleteButton

@@ -13,6 +13,15 @@ vi.mock("#/lib/haptics.ts", () => ({
     error: vi.fn(),
 }));
 
+// jsdom has no `matchMedia`; tests render the compact window size class.
+window.matchMedia = (query: string) =>
+    ({
+        matches: false,
+        media: query,
+        addEventListener: () => undefined,
+        removeEventListener: () => undefined,
+    }) as unknown as MediaQueryList;
+
 beforeEach(() => {
     localStorage.setItem("finances-locale", "de");
 });

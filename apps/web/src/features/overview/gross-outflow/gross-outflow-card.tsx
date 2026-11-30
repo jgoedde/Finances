@@ -4,7 +4,7 @@ import { useGrossOutflow } from "#/features/overview/gross-outflow/gross-outflow
 import { GrossOutflowShareBar } from "#/features/overview/gross-outflow/gross-outflow-share-bar.tsx";
 import { GrossOutflowSideSection } from "#/features/overview/gross-outflow/gross-outflow-side-section.tsx";
 import { GrossOutflowTreemap } from "#/features/overview/gross-outflow/gross-outflow-treemap.tsx";
-import { useIsMediumWindow } from "#/hooks/use-is-medium-window.ts";
+import { useIsMediumWindow } from "#/hooks/use-window-size-class.ts";
 import { m } from "#/paraglide/messages.js";
 import { getLocale } from "#/paraglide/runtime.js";
 
