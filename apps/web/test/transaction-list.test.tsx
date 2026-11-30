@@ -559,4 +559,21 @@ describe("deleting from a row's menu", () => {
             ).not.toBeInTheDocument(),
         );
     });
+
+    it("shows the other transaction after switching to it in the list", async () => {
+        await renderApp("/edit/meal?month=2026-10", {
+            transactions: [bakery, meal, tip],
+        });
+        await screen.findByDisplayValue("Trattoria Luigi");
+
+        // The list beside the form, as on expanded windows.
+        fireEvent.click(await row(document.body, "Bäcker"));
+
+        expect(
+            await screen.findByDisplayValue("Bäcker", {}, { timeout: 2000 }),
+        ).toBeInTheDocument();
+        expect(
+            screen.queryByDisplayValue("Trattoria Luigi"),
+        ).not.toBeInTheDocument();
+    });
 });

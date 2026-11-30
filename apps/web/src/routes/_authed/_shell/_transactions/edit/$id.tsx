@@ -104,6 +104,9 @@ function RouteComponent() {
 
     return (
         <TransactionForm
+            // Picking another transaction in the list beside the form keeps
+            // this route mounted; a new key starts the form from its values.
+            key={transaction.id}
             initialValues={{
                 predict: false,
                 isExceptional: transaction.exceptional,
