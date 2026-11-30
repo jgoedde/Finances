@@ -1,4 +1,6 @@
-import { act, fireEvent,
+import {
+    act,
+    fireEvent,
     render,
     screen,
     waitFor,
