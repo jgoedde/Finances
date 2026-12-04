@@ -18,10 +18,10 @@
     "dependencies": {
         "@finances/shared": "*",
         "@hono/node-server": "^2.1.11",
-        "better-auth": "~1.7.27",
+        "better-auth": "~1.7.29",
         "better-sqlite3": "^13.2.0",
         "commander": "^15.1.0",
-        "hono": "^4.13.21",
+        "hono": "^4.13.23",
         "kysely": "^0.29.9",
         "lodash": "^4.18.1",
         "nanoid": "^6.0.2",
@@ -30,11 +30,11 @@
     },
     "devDependencies": {
         "@types/better-sqlite3": "^9.6.0",
-        "@types/lodash": "^4.17.27",
-        "@types/node": "^26.6.6",
-        "@vitest/coverage-v8": "^5.1.1",
+        "@types/lodash": "^4.17.28",
+        "@types/node": "^26.6.11",
+        "@vitest/coverage-v8": "^5.1.2",
         "pino-pretty": "^13.2.0",
         "typescript": "~6.0.3",
-        "vitest": "^5.1.1"
+        "vitest": "^5.1.2"
     }
 }
