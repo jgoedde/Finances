@@ -129,6 +129,7 @@ import { getLocale, experimentalStaticLocale } from "../runtime.js"
 /** @typedef {{}} Fixed_Cost_End_DateInputs */
 /** @typedef {{}} Fixed_Cost_End_Date_HintInputs */
 /** @typedef {{}} Fixed_Cost_End_Date_OptionalInputs */
+/** @typedef {{}} Fixed_Cost_EndedInputs */
 /** @typedef {{}} Fixed_Cost_History_LabelInputs */
 /** @typedef {{ count: NonNullable<unknown> }} Fixed_Cost_History_MoreInputs */
 /** @typedef {{}} Fixed_Cost_History_Range_1yInputs */
@@ -2141,6 +2142,20 @@ export const fixed_cost_end_date_optional = /** @type {((inputs?: Fixed_Cost_End
 	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
 	if (locale === "de") return __de.fixed_cost_end_date_optional(inputs)
 	return __en.fixed_cost_end_date_optional(inputs)
+});
+/**
+* | output |
+* | --- |
+* | "ended" |
+*
+* @param {Fixed_Cost_EndedInputs} inputs
+* @param {{ locale?: "en" | "de" }} options
+* @returns {LocalizedString}
+*/
+export const fixed_cost_ended = /** @type {((inputs?: Fixed_Cost_EndedInputs, options?: { locale?: "en" | "de" }) => LocalizedString) & import('../runtime.js').MessageMetadata<Fixed_Cost_EndedInputs, { locale?: "en" | "de" }, {}>} */ ((inputs = {}, options = {}) => {
+	const locale = experimentalStaticLocale ?? options.locale ?? getLocale()
+	if (locale === "de") return __de.fixed_cost_ended(inputs)
+	return __en.fixed_cost_ended(inputs)
 });
 /**
 * | output |

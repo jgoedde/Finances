@@ -892,6 +892,13 @@ export const fixed_cost_end_date_optional: ((inputs?: Fixed_Cost_End_Date_Option
 /**
 * | output |
 * | --- |
+* | "ended" |
+*
+*/
+export const fixed_cost_ended: ((inputs?: Fixed_Cost_EndedInputs, options?: { locale?: "en" | "de" }) => LocalizedString) & __ParaglideMessageMetadata<Fixed_Cost_EndedInputs, { locale?: "en" | "de" }, {}>;
+/**
+* | output |
+* | --- |
 * | "Monthly total over time" |
 *
 */
@@ -2647,6 +2654,7 @@ export type Fixed_Cost_EditInputs = {};
 export type Fixed_Cost_End_DateInputs = {};
 export type Fixed_Cost_End_Date_HintInputs = {};
 export type Fixed_Cost_End_Date_OptionalInputs = {};
+export type Fixed_Cost_EndedInputs = {};
 export type Fixed_Cost_History_LabelInputs = {};
 export type Fixed_Cost_History_MoreInputs = { count: NonNullable<unknown> };
 export type Fixed_Cost_History_Range_1yInputs = {};

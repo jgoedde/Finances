@@ -388,6 +388,7 @@
     "fixed_cost_since": "seit {date}",
     "fixed_cost_until": "bis {date}",
     "fixed_cost_next_price_change": "→ {amount} ab {date}",
+    "fixed_cost_ended": "vorrüber",
     "price_history_title": "Preisverlauf",
     "price_history_from": "Ab {date}",
     "price_history_start": "Start · {date}",
