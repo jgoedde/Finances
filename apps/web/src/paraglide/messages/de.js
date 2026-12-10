@@ -127,6 +127,7 @@
 /** @typedef {{}} Fixed_Cost_End_DateInputs */
 /** @typedef {{}} Fixed_Cost_End_Date_HintInputs */
 /** @typedef {{}} Fixed_Cost_End_Date_OptionalInputs */
+/** @typedef {{}} Fixed_Cost_EndedInputs */
 /** @typedef {{}} Fixed_Cost_History_LabelInputs */
 /** @typedef {{ count: NonNullable<unknown> }} Fixed_Cost_History_MoreInputs */
 /** @typedef {{}} Fixed_Cost_History_Range_1yInputs */
@@ -871,6 +872,10 @@ export const fixed_cost_end_date_hint = /** @type {(inputs: Fixed_Cost_End_Date_
 
 export const fixed_cost_end_date_optional = /** @type {(inputs: Fixed_Cost_End_Date_OptionalInputs) => LocalizedString} */ () => {
 	return /** @type {LocalizedString} */ (`Enddatum (optional)`)
+};
+
+export const fixed_cost_ended = /** @type {(inputs: Fixed_Cost_EndedInputs) => LocalizedString} */ () => {
+	return /** @type {LocalizedString} */ (`vorrüber`)
 };
 
 export const fixed_cost_history_label = /** @type {(inputs: Fixed_Cost_History_LabelInputs) => LocalizedString} */ () => {
