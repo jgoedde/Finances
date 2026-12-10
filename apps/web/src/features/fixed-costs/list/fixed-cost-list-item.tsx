@@ -114,20 +114,22 @@ export function FixedCostListItem({
                     </span>
                 </div>
             </Link>
-            <OfflineHint active={!isOnline}>
-                <Switch
-                    aria-label={m.fixed_cost_active()}
-                    checked={fixedCost.active}
-                    disabled={!isOnline}
-                    // Optimistic: the hook updates the list and rolls back with a toast.
-                    onCheckedChange={() =>
-                        updateFixedCost.mutate({
-                            id: fixedCost.id,
-                            patch: { active: !fixedCost.active },
-                        })
-                    }
-                />
-            </OfflineHint>
+            {fixedCost.isRunning && (
+                <OfflineHint active={!isOnline}>
+                    <Switch
+                        aria-label={m.fixed_cost_active()}
+                        checked={fixedCost.active}
+                        disabled={!isOnline}
+                        // Optimistic: the hook updates the list and rolls back with a toast.
+                        onCheckedChange={() =>
+                            updateFixedCost.mutate({
+                                id: fixedCost.id,
+                                patch: { active: !fixedCost.active },
+                            })
+                        }
+                    />
+                </OfflineHint>
+            )}
         </div>
     );
 }
