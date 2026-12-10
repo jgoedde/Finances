@@ -138,7 +138,7 @@ export function FixedCostListItem({
                     </span>
                 </div>
             </Link>
-            {fixedCost.isRunning && (
+            {!didEnd && (
                 <OfflineHint active={!isOnline}>
                     <Switch
                         aria-label={m.fixed_cost_active()}
