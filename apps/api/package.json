@@ -18,11 +18,11 @@
     "dependencies": {
         "@finances/shared": "*",
         "@hono/node-server": "^2.1.13",
-        "better-auth": "~1.7.30",
+        "better-auth": "~1.7.31",
         "better-sqlite3": "^13.2.0",
         "commander": "^15.1.0",
         "hono": "^4.13.23",
-        "kysely": "^0.29.9",
+        "kysely": "^0.29.10",
         "lodash": "^4.18.1",
         "nanoid": "^6.0.2",
         "pino": "^10.4.0",
