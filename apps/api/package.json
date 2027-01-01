@@ -17,8 +17,8 @@
     },
     "dependencies": {
         "@finances/shared": "*",
-        "@hono/node-server": "^2.1.13",
-        "better-auth": "~1.7.31",
+        "@hono/node-server": "^2.2.0",
+        "better-auth": "~1.7.32",
         "better-sqlite3": "^13.2.0",
         "commander": "^15.1.0",
         "hono": "^4.13.23",
